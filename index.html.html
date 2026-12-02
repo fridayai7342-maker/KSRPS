@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KRISHNA SMRITI RESIDENTIAL PUBIC SCHOOL — Principal Portal</title>
+  <style>
+    :root {
+      --navy-950: #0B132B;
+      --navy-900: #1E3A8A;
+      --navy-50: #EFF6FF;
+      --gold-500: #D97706;
+      --gold-400: #F59E0B;
+      --gold-300: #FCD34D;
+      --rose-600: #E11D48;
+      --rose-50: #FFF1F2;
+      --rose-200: #FECDD3;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-50: #ECFDF5;
+      --emerald-200: #A7F3D0;
+      --amber-800: #92400E;
+      --amber-100: #FEF3C7;
+      --amber-50: #FFFBEB;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --bg-page: #F4F7FB;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      width: 100%;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Strict hidden rule so closed modals/overlays never intercept mobile touches */
+    .hidden {
+      display: none !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
+    button, a, label, select, input, textarea, [data-action] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, label[for], [data-action] {
+      cursor: pointer;
+    }
+
+    button {
+      border: none;
+      font-family: inherit;
+      user-select: none;
+    }
+
+    input[type="text"], input[type="tel"], input[type="number"], input[type="url"], input[type="date"], select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--slate-900);
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 48px;
+      width: 100%;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--navy-900);
+    }
+
+    @keyframes crestPop {
+      0% { opacity: 0; transform: scale(0.75) translateY(14px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes textRise {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes progressLoad {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+    }
+
+    .anim-crest { animation: crestPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-title { opacity: 0; animation: textRise 0.45s ease-out 0.14s forwards; }
+    .anim-sub   { opacity: 0; animation: textRise 0.45s ease-out 0.25s forwards; }
+    .anim-bar   { animation: progressLoad 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .pin-shake  { animation: pinShake 0.28s ease; }
+
+    /* Toast */
+    #toast-wrap {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 88vw;
+      pointer-events: none;
+    }
+    .toast-pill {
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+    }
+
+    /* 1. Lock Screen */
+    #screen-lock {
+      min-height: 100dvh;
+      width: 100%;
+      background: linear-gradient(135deg, #0B132B 0%, #1E3A8A 55%, #0F172A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--white);
+      border-radius: 30px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      text-align: center;
+    }
+    .crest-box {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1E3A8A, #0B132B);
+      color: var(--gold-300);
+      font-weight: 800;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(11, 19, 43, 0.28);
+      border: 3px solid rgba(245, 158, 11, 0.35);
+    }
+    .crest-box img, .mini-crest img, .welcome-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lock-title {
+      margin: 14px 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-950);
+      line-height: 1.3;
+    }
+    .lock-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(30, 58, 138, 0.35);
+      background: transparent;
+      transition: all 0.14s ease;
+    }
+    .pin-dot.filled {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      transform: scale(1.18);
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      max-width: 270px;
+      margin: 0 auto;
+    }
+    .key-btn {
+      min-height: 56px;
+      border-radius: 16px;
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      color: var(--navy-950);
+      font-size: 21px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .key-btn:active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+    .key-btn.alt {
+      background: var(--slate-100);
+      font-size: 14px;
+      color: var(--slate-700);
+    }
+
+    /* 2. Animated Welcome Screen */
+    #screen-welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: linear-gradient(135deg, #0B132B 0%, #1E3A8A 60%, #0F172A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .welcome-crest {
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #FCD34D, #F59E0B);
+      color: var(--navy-950);
+      font-size: 34px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+    }
+    .welcome-h2 {
+      color: var(--white);
+      font-size: clamp(1.5rem, 6vw, 2.3rem);
+      font-weight: 800;
+      margin: 24px 0 8px;
+    }
+    .welcome-school {
+      color: var(--gold-300);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .welcome-track {
+      width: 180px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      margin-top: 28px;
+    }
+    .welcome-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FCD34D, #F59E0B);
+      border-radius: 999px;
+    }
+
+    /* 3. Clean 2-Column Workspace Selector (Zero Counts / Zero Extra Text) */
+    #screen-selector {
+      min-height: 100dvh;
+      width: 100%;
+      background: linear-gradient(135deg, #0B132B 0%, #1E3A8A 60%, #0F172A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .selector-wrap {
+      width: 100%;
+      max-width: 560px;
+    }
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .ws-card {
+      width: 100%;
+      min-height: 180px;
+      background: var(--white);
+      border-radius: 28px;
+      padding: 24px 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+    }
+    .ws-card:active {
+      transform: scale(0.98);
+    }
+    .ws-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ws-label {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy-950);
+    }
+
+    /* 4. Main App Shell */
+    #screen-app {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .top-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .mini-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--navy-950);
+      color: var(--gold-300);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy-950);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 10px;
+      color: var(--slate-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ws-switcher {
+      display: inline-flex;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+    .ws-pill {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--slate-600);
+    }
+    .ws-pill.active-school {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+    .ws-pill.active-personal {
+      background: var(--emerald-700);
+      color: var(--white);
+    }
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-btn:active {
+      background: var(--slate-200);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-item {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-400);
+      position: relative;
+      min-height: 48px;
+    }
+    .nav-item.active-school {
+      color: var(--navy-900);
+    }
+    .nav-item.active-personal {
+      color: var(--emerald-700);
+    }
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      right: 22%;
+      background: var(--gold-500);
+      color: var(--white);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Main Content Container */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+    .kpi-val {
+      font-size: clamp(1.1rem, 4.6vw, 1.65rem);
+      font-weight: 800;
+      margin: 8px 0 6px;
+      word-break: break-word;
+      line-height: 1.2;
+    }
+    .kpi-foot {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-400);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-navy { background: var(--navy-900); color: var(--white); }
+    .btn-emerald { background: var(--emerald-700); color: var(--white); }
+    .btn-green { background: var(--emerald-600); color: var(--white); }
+    .btn-red { background: var(--rose-600); color: var(--white); }
+    .btn-teal { background: #0F766E; color: var(--white); }
+    .btn-light { background: var(--slate-100); color: var(--slate-700); }
+    .btn-rose-soft { background: var(--rose-50); color: var(--rose-600); }
+
+    /* Sub-tabs */
+    .subtab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--slate-100);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid var(--slate-200);
+    }
+    .subtab-bar.two-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .subtab-btn {
+      min-height: 44px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--slate-600);
+      line-height: 1.2;
+    }
+    .subtab-btn.active {
+      background: var(--white);
+      color: var(--navy-950);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Call-History Style Verbatim Timeline */
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .history-row:last-child {
+      border-bottom: none;
+    }
+    .history-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .history-icon.due { background: var(--rose-50); color: var(--rose-600); }
+    .history-icon.paid { background: var(--emerald-50); color: var(--emerald-600); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border-radius: 26px;
+      padding: 20px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .chip-btn {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: var(--navy-50);
+      color: var(--navy-900);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* A4 Printable Slip */
+    #a4-print-sheet {
+      border: 2px solid var(--navy-950);
+      border-radius: 18px;
+      padding: 16px;
+      background: var(--white);
+    }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #a4-print-sheet, #a4-print-sheet * { visibility: visible !important; }
+      #a4-print-sheet {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 20px !important;
+        border: 2px solid #0B132B !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-wrap"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. MINIMAL PIN LOCK SCREEN (PASSCODE: 7342, NO HINTS)     -->
+  <!-- ========================================================= -->
+  <section id="screen-lock">
+    <div class="lock-card">
+      <div class="crest-box logo-target">KS</div>
+      <h1 class="lock-title">KRISHNA SMRITI RESIDENTIAL PUBIC SCHOOL</h1>
+      <p class="lock-sub">Kajaha, Laukaha, Supaul — 852110</p>
+
+      <div id="pin-dots" class="pin-dots" aria-label="PIN Dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="1">1</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="2">2</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="3">3</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="4">4</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="5">5</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="6">6</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="7">7</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="8">8</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="9">9</button>
+        <button type="button" class="key-btn alt" data-action="pin-clear">Clear</button>
+        <button type="button" class="key-btn" data-action="pin-digit" data-val="0">0</button>
+        <button type="button" class="key-btn alt" data-action="pin-back" aria-label="Backspace">&#9003;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. ANIMATED WELCOME REVEAL                                -->
+  <!-- ========================================================= -->
+  <section id="screen-welcome" class="hidden" data-action="skip-welcome">
+    <div class="welcome-crest anim-crest logo-target">KS</div>
+    <h2 id="welcome-greeting" class="welcome-h2 anim-title">Welcome, Principal Sir</h2>
+    <p class="welcome-school anim-sub">KRISHNA SMRITI RESIDENTIAL PUBIC SCHOOL</p>
+    <div class="welcome-track">
+      <div class="welcome-fill anim-bar"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. CLEAN 2-COLUMN WORKSPACE SELECTOR (ZERO COUNTS/TEXT)   -->
+  <!-- ========================================================= -->
+  <section id="screen-selector" class="hidden">
+    <div class="selector-wrap">
+      <div class="selector-grid">
+        <button type="button" class="ws-card" data-action="select-ws" data-ws="school">
+          <div class="ws-icon-box" style="background:#EFF6FF;color:#1E3A8A;">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          </div>
+          <h2 class="ws-label">School</h2>
+        </button>
+
+        <button type="button" class="ws-card" data-action="select-ws" data-ws="personal">
+          <div class="ws-icon-box" style="background:#ECFDF5;color:#047857;">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h2 class="ws-label">Personal</h2>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. MAIN PORTAL APPLICATION                                -->
+  <!-- ========================================================= -->
+  <div id="screen-app" class="hidden">
+
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="top-header-inner">
+        <div id="hdr-school-brand" class="brand-group">
+          <button type="button" class="mini-crest logo-target" data-action="pick-logo" title="Upload School Logo">KS</button>
+          <div class="brand-text">
+            <h1 class="brand-title">KRISHNA SMRITI RESIDENTIAL PUBIC SCHOOL</h1>
+            <p class="brand-sub">Kajaha, Laukaha, Supaul — 852110</p>
+          </div>
+        </div>
+
+        <div id="hdr-personal-brand" class="brand-group hidden">
+          <div class="mini-crest" style="background:var(--emerald-700);color:#FFFFFF;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">PERSONAL HISAB-KITAB</h1>
+            <p class="brand-sub">Private Len-Den Khata</p>
+          </div>
+        </div>
+
+        <div class="ws-switcher" role="group" aria-label="Mode Switcher">
+          <button type="button" id="pill-school" class="ws-pill active-school" data-action="select-ws" data-ws="school">School</button>
+          <button type="button" id="pill-personal" class="ws-pill" data-action="select-ws" data-ws="personal">Personal</button>
+        </div>
+
+        <button type="button" class="icon-btn" data-action="lock-app" title="Lock Portal" aria-label="Lock Portal">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================= -->
+    <!-- WORKSPACE A: SCHOOL (ISOLATED STORE: ksrps_school_v5)   -->
+    <!-- ======================================================= -->
+    <main id="ws-school" class="container">
+
+      <!-- TAB 1: SCHOOL OVERVIEW -->
+      <section id="s-tab-overview" class="s-tab-panel" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="row-between">
+          <div>
+            <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--navy-950);">School Overview</h2>
+            <p id="s-today-label" style="margin:2px 0 0;font-size:12px;color:var(--slate-500);"></p>
+          </div>
+          <button type="button" class="btn btn-navy" data-action="open-add-student">+ Add Student</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Students</span>
+            <div id="s-kpi-students" class="kpi-val" style="color:var(--navy-950);">0</div>
+            <span id="s-kpi-modes" class="kpi-foot">0 Res / 0 Day</span>
+          </div>
+          <div class="kpi-card" style="border-color:var(--rose-200);">
+            <span class="kpi-label" style="color:var(--rose-600);">Total Baki (Due)</span>
+            <div id="s-kpi-baki" class="kpi-val" style="color:var(--rose-600);">₹0</div>
+            <span class="kpi-foot" style="color:var(--rose-600);">Pending Fee</span>
+          </div>
+          <div class="kpi-card" style="border-color:var(--emerald-200);">
+            <span class="kpi-label" style="color:var(--emerald-700);">Total Jama (Paid)</span>
+            <div id="s-kpi-jama" class="kpi-val" style="color:var(--emerald-700);">₹0</div>
+            <span class="kpi-foot" style="color:var(--emerald-600);">Collected Fee</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" style="color:var(--navy-900);">Aaj Jama (Today)</span>
+            <div id="s-kpi-today" class="kpi-val" style="color:var(--navy-900);">₹0</div>
+            <span class="kpi-foot">Today's Collection</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0;font-size:16px;font-weight:800;color:var(--navy-950);">Highest Baki Students</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">Sabse zyada baki fees wale bacche sabse upar</p>
+            </div>
+            <span id="s-baki-count-badge" style="background:var(--rose-50);color:var(--rose-600);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">0 Due</span>
+          </div>
+          <div id="s-highest-baki-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STUDENTS DIRECTORY & SINGLE STUDENT VIEW -->
+      <section id="s-tab-students" class="s-tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+
+        <!-- Directory View -->
+        <div id="s-dir-view" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row-between">
+            <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--navy-950);">Students</h2>
+            <button type="button" class="btn btn-navy" data-action="open-add-student">+ Add Student</button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <input type="text" id="s-search" placeholder="Search student name, guardian, mobile, village..." />
+            <select id="s-class-filter">
+              <option value="ALL">All Classes</option>
+              <option value="Nursery">Nursery</option>
+              <option value="LKG">LKG</option>
+              <option value="UKG">UKG</option>
+              <option value="Class 1">Class 1</option>
+              <option value="Class 2">Class 2</option>
+              <option value="Class 3">Class 3</option>
+              <option value="Class 4">Class 4</option>
+              <option value="Class 5">Class 5</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="JNVST Class 6 Target">JNVST Class 6 Target</option>
+            </select>
+          </div>
+
+          <div id="s-student-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+
+        <!-- Single-Student Profile View -->
+        <div id="s-profile-view" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row-between">
+            <button type="button" class="btn btn-light" data-action="back-s-dir">&larr; Back</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-light" data-action="open-edit-student">Edit</button>
+              <button type="button" class="btn btn-rose-soft" data-action="move-s-vault">Delete</button>
+            </div>
+          </div>
+
+          <div id="s-profile-banner"></div>
+
+          <div class="subtab-bar" role="tablist">
+            <button type="button" class="subtab-btn active" data-action="set-s-subtab" data-sub="details">Basic Details</button>
+            <button type="button" class="subtab-btn" data-action="set-s-subtab" data-sub="docs">Documents</button>
+            <button type="button" class="subtab-btn" data-action="set-s-subtab" data-sub="khata">Payment Khata</button>
+            <button type="button" class="subtab-btn" data-action="set-s-subtab" data-sub="history">History</button>
+          </div>
+
+          <div id="s-subtab-content"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCHOOL SAFE VAULT -->
+      <section id="s-tab-vault" class="s-tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="row-between">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <div class="crest-box logo-target" style="width:52px;height:52px;font-size:18px;flex-shrink:0;">KS</div>
+              <div style="min-width:0;">
+                <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">School Logo</h3>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">Lock Screen, Welcome, School Receipts &amp; A4 Slips</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-navy" data-action="pick-logo" style="flex-shrink:0;">Upload Logo</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 4px;font-size:15px;font-weight:800;color:var(--navy-950);">Google Sheets &amp; Drive Live Sync</h3>
+          <p style="margin:0 0 12px;font-size:12px;color:var(--slate-500);">Auto-syncs School &amp; Personal tabs + Sunday 11:00 PM Drive backup</p>
+          <div class="form-group">
+            <input type="url" id="gas-url-input" placeholder="Paste Google Apps Script Web App URL..." />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-navy" data-action="save-sync-gas">Save &amp; Sync Now</button>
+            <button type="button" class="btn btn-light" data-action="open-gas-modal">Copy Apps Script Code</button>
+            <button type="button" class="btn btn-emerald" data-action="export-s-json">Download Backup</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">School Recycle Bin</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">Deleted students stay safe here for 1-click restore</p>
+            </div>
+            <span id="s-vault-pill" style="background:var(--amber-100);color:var(--amber-800);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;">0</span>
+          </div>
+          <div id="s-vault-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- WORKSPACE B: PERSONAL (ISOLATED STORE: ksrps_personal_v5)-->
+    <!-- ======================================================= -->
+    <main id="ws-personal" class="container hidden">
+
+      <!-- P-TAB 1: PERSONAL OVERVIEW -->
+      <section id="p-tab-overview" class="p-tab-panel" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="row-between">
+          <div>
+            <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--navy-950);">Personal Hisab-Kitab</h2>
+            <p id="p-today-label" style="margin:2px 0 0;font-size:12px;color:var(--slate-500);"></p>
+          </div>
+          <button type="button" class="btn btn-emerald" data-action="open-add-person">+ Add Person</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total People</span>
+            <div id="p-kpi-people" class="kpi-val" style="color:var(--navy-950);">0</div>
+            <span class="kpi-foot">Personal Contacts</span>
+          </div>
+          <div class="kpi-card" style="border-color:var(--rose-200);">
+            <span class="kpi-label" style="color:var(--rose-600);">Mujhe Lena Hai</span>
+            <div id="p-kpi-lena" class="kpi-val" style="color:var(--rose-600);">₹0</div>
+            <span class="kpi-foot" style="color:var(--rose-600);">People Owe Me</span>
+          </div>
+          <div class="kpi-card" style="border-color:var(--emerald-200);">
+            <span class="kpi-label" style="color:var(--emerald-700);">Mujhe Dena Hai</span>
+            <div id="p-kpi-dena" class="kpi-val" style="color:var(--emerald-700);">₹0</div>
+            <span class="kpi-foot" style="color:var(--emerald-600);">I Owe People</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" style="color:var(--navy-900);">Aaj Ka Len-Den</span>
+            <div id="p-kpi-today" class="kpi-val" style="color:var(--navy-900);">₹0</div>
+            <span class="kpi-foot">Today's Activity</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0;font-size:16px;font-weight:800;color:var(--navy-950);">Pending Personal Balance</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">Sabse zyada baki hisab sabse upar</p>
+            </div>
+            <span id="p-rank-badge" style="background:var(--emerald-50);color:var(--emerald-700);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">0 Active</span>
+          </div>
+          <div id="p-rank-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- P-TAB 2: PEOPLE & SINGLE PERSON KHATA -->
+      <section id="p-tab-people" class="p-tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+
+        <!-- People Directory -->
+        <div id="p-dir-view" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row-between">
+            <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--navy-950);">People</h2>
+            <button type="button" class="btn btn-emerald" data-action="open-add-person">+ Add Person</button>
+          </div>
+
+          <input type="text" id="p-search" placeholder="Search name, mobile, relation..." />
+          <div id="p-people-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+
+        <!-- Single Person View -->
+        <div id="p-profile-view" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row-between">
+            <button type="button" class="btn btn-light" data-action="back-p-dir">&larr; Back</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-light" data-action="open-edit-person">Edit</button>
+              <button type="button" class="btn btn-rose-soft" data-action="move-p-vault">Delete</button>
+            </div>
+          </div>
+
+          <div id="p-profile-banner"></div>
+
+          <div class="subtab-bar two-cols" role="tablist">
+            <button type="button" class="subtab-btn active" data-action="set-p-subtab" data-sub="khata">Len-Den Khata</button>
+            <button type="button" class="subtab-btn" data-action="set-p-subtab" data-sub="history">History</button>
+          </div>
+
+          <div id="p-subtab-content"></div>
+        </div>
+      </section>
+
+      <!-- P-TAB 3: PERSONAL VAULT -->
+      <section id="p-tab-vault" class="p-tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Personal Data Backup</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">100% isolated from School records</p>
+            </div>
+            <button type="button" class="btn btn-emerald" data-action="export-p-json">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Personal Recycle Bin</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">Deleted personal contacts stay safe here for 1-click restore</p>
+            </div>
+            <span id="p-vault-pill" style="background:var(--amber-100);color:var(--amber-800);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;">0</span>
+          </div>
+          <div id="p-vault-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav: School -->
+    <nav id="nav-school" class="bottom-nav">
+      <button type="button" class="nav-item active-school" data-action="set-s-tab" data-tab="overview">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" class="nav-item" data-action="set-s-tab" data-tab="students">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Students</span>
+      </button>
+      <button type="button" class="nav-item" data-action="set-s-tab" data-tab="vault">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+        <span>Safe Vault</span>
+        <span id="s-nav-badge" class="nav-badge hidden">0</span>
+      </button>
+    </nav>
+
+    <!-- Bottom Nav: Personal -->
+    <nav id="nav-personal" class="bottom-nav hidden">
+      <button type="button" class="nav-item active-personal" data-action="set-p-tab" data-tab="overview">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" class="nav-item" data-action="set-p-tab" data-tab="people">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>People</span>
+      </button>
+      <button type="button" class="nav-item" data-action="set-p-tab" data-tab="vault">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+        <span>Personal Vault</span>
+        <span id="p-nav-badge" class="nav-badge hidden">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Hidden Logo File Picker -->
+  <input type="file" id="input-logo-file" accept="image/*" class="hidden" />
+
+  <!-- ========================================================= -->
+  <!-- MODAL A: ADD / EDIT STUDENT (1-COLUMN FULL-WIDTH STACK)   -->
+  <!-- ========================================================= -->
+  <div id="modal-student" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--slate-100);margin-bottom:14px;">
+        <h3 id="m-stu-title" style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);">+ Add Student</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-student" style="font-size:22px;">&times;</button>
+      </div>
+      <form id="form-student">
+        <input type="hidden" id="stu-id" />
+
+        <div style="display:flex;align-items:center;gap:12px;background:var(--slate-50);padding:12px;border-radius:16px;border:1px solid var(--slate-200);margin-bottom:14px;">
+          <div id="stu-photo-preview" style="width:56px;height:56px;border-radius:16px;background:var(--navy-950);color:var(--gold-300);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">KS</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--navy-950);">Student Photo (Optional)</div>
+            <label class="btn btn-navy" style="min-height:38px;padding:0 12px;font-size:12px;margin-top:6px;">
+              Choose Photo
+              <input type="file" id="stu-photo-input" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stu-name">Student Full Name *</label>
+          <input type="text" id="stu-name" required placeholder="Enter student full name" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stu-class">Class / Batch *</label>
+          <select id="stu-class">
+            <option value="Nursery">Nursery</option>
+            <option value="LKG">LKG</option>
+            <option value="UKG">UKG</option>
+            <option value="Class 1">Class 1</option>
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5" selected>Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="JNVST Class 6 Target">JNVST Class 6 Target</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stu-mode">Stay Mode *</label>
+          <select id="stu-mode">
+            <option value="Residential">Residential</option>
+            <option value="Day Scholar">Day Scholar</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stu-guardian">Guardian Name *</label>
+          <input type="text" id="stu-guardian" required placeholder="Enter Father / Guardian full name" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stu-phone">Guardian Mobile *</label>
+          <input type="tel" id="stu-phone" required placeholder="Enter 10-digit Mobile Number" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stu-village">Village / Address *</label>
+          <input type="text" id="stu-village" required placeholder="Kajaha, Laukaha, Supaul" />
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-student">Cancel</button>
+          <button type="submit" class="btn btn-navy">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL B: ADD MORE DOCUMENT                                -->
+  <!-- ========================================================= -->
+  <div id="modal-doc" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--slate-100);margin-bottom:14px;">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:var(--navy-950);">+ Add More Document</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-doc" style="font-size:22px;">&times;</button>
+      </div>
+      <form id="form-doc">
+        <div class="form-group">
+          <label class="form-label" for="doc-custom-title">Document Title *</label>
+          <input type="text" id="doc-custom-title" required placeholder="e.g. Caste Certificate, Marksheet" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="doc-custom-file">Select Photo or PDF *</label>
+          <input type="file" id="doc-custom-file" required accept="image/*,.pdf" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-doc">Cancel</button>
+          <button type="submit" class="btn btn-navy">Upload Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL C: RED BUTTON (+ DUE / BAKI LIKHEIN)                -->
+  <!-- ========================================================= -->
+  <div id="modal-s-due" class="modal-backdrop hidden">
+    <div class="modal-box" style="border:2px solid var(--rose-200);">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--rose-200);margin-bottom:14px;">
+        <div>
+          <span style="font-size:10px;font-weight:800;color:var(--rose-600);text-transform:uppercase;">School Khata</span>
+          <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);">+ Due / Baki Likhein</h3>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-s-due" style="font-size:22px;">&times;</button>
+      </div>
+      <form id="form-s-due">
+        <div class="form-group">
+          <label class="form-label" for="s-due-amt" style="color:var(--rose-600);">Due Amount (₹) *</label>
+          <input type="number" id="s-due-amt" required min="1" placeholder="e.g. 3000" style="border-color:var(--rose-200);color:var(--rose-600);font-size:18px;font-weight:800;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-due-cat">Charge Category / Fee Type (Optional)</label>
+          <select id="s-due-cat">
+            <option value="">Select Charge Type (Optional)</option>
+            <option value="Previous Pending Fees (Purana Baki)">Previous Pending Fees (Purana Baki)</option>
+            <option value="Admission Fee">Admission Fee</option>
+            <option value="Tuition Fee">Tuition Fee</option>
+            <option value="Hostel / Mess Fee">Hostel / Mess Fee</option>
+            <option value="Exam Fee">Exam Fee</option>
+            <option value="Books & Uniform">Books &amp; Uniform</option>
+            <option value="Transport Fee">Transport Fee</option>
+            <option value="Extra Fee">Extra Fee</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-due-period">Month / Period (Optional)</label>
+          <input type="text" id="s-due-period" placeholder="e.g. January to February 2027" />
+          <div class="chip-row">
+            <button type="button" class="chip-btn" data-action="fill-period" data-val="Current Month">Current Month</button>
+            <button type="button" class="chip-btn" data-action="fill-period" data-val="Jan - Feb">Jan - Feb</button>
+            <button type="button" class="chip-btn" data-action="fill-period" data-val="Mar - Apr">Mar - Apr</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-due-note">Note (Jo likhenge wahi History me dikhega)</label>
+          <input type="text" id="s-due-note" placeholder="e.g. School + Hostel fee" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-due-date">Date *</label>
+          <input type="date" id="s-due-date" required />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-s-due">Cancel</button>
+          <button type="submit" class="btn btn-red">Save &amp; Create Slip</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL D: GREEN BUTTON (+ PAID / JAMA LIKHEIN)             -->
+  <!-- ========================================================= -->
+  <div id="modal-s-paid" class="modal-backdrop hidden">
+    <div class="modal-box" style="border:2px solid var(--emerald-200);">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--emerald-200);margin-bottom:14px;">
+        <div>
+          <span style="font-size:10px;font-weight:800;color:var(--emerald-700);text-transform:uppercase;">School Khata</span>
+          <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);">+ Paid / Jama Likhein</h3>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-s-paid" style="font-size:22px;">&times;</button>
+      </div>
+      <form id="form-s-paid">
+        <div class="form-group">
+          <label class="form-label" for="s-paid-amt" style="color:var(--emerald-700);">Paid Amount (₹) *</label>
+          <input type="number" id="s-paid-amt" required min="1" placeholder="e.g. 2000" style="border-color:var(--emerald-200);color:var(--emerald-700);font-size:18px;font-weight:800;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-paid-mode">Payment Mode</label>
+          <select id="s-paid-mode">
+            <option value="Cash">Cash</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-paid-note">Note (Jo likhenge wahi History me dikhega)</label>
+          <input type="text" id="s-paid-note" placeholder="e.g. Cash jama hua" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-paid-date">Date *</label>
+          <input type="date" id="s-paid-date" required />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-s-paid">Cancel</button>
+          <button type="submit" class="btn btn-green">Save &amp; Create Slip</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL E: ADD / EDIT PERSONAL CONTACT (1-COLUMN STACKED)   -->
+  <!-- ========================================================= -->
+  <div id="modal-person" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--slate-100);margin-bottom:14px;">
+        <h3 id="m-per-title" style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);">+ Add Person</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-person" style="font-size:22px;">&times;</button>
+      </div>
+      <form id="form-person">
+        <input type="hidden" id="per-id" />
+        <div class="form-group">
+          <label class="form-label" for="per-name">Person Full Name *</label>
+          <input type="text" id="per-name" required placeholder="Enter full name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="per-phone">Mobile Number *</label>
+          <input type="tel" id="per-phone" required placeholder="Enter 10-digit Mobile Number" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="per-relation">Relation / Note (Optional)</label>
+          <input type="text" id="per-relation" placeholder="e.g. Friend, Staff, Supplier" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-person">Cancel</button>
+          <button type="submit" class="btn btn-emerald">Save Person</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL F: PERSONAL LEN-DEN (+ DIYA / + LIYA)               -->
+  <!-- ========================================================= -->
+  <div id="modal-p-entry" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--slate-100);margin-bottom:14px;">
+        <div>
+          <span id="pe-badge" style="font-size:10px;font-weight:800;text-transform:uppercase;">Personal Khata</span>
+          <h3 id="pe-heading" style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);">+ Diya / Lena Hai</h3>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-p-entry" style="font-size:22px;">&times;</button>
+      </div>
+      <form id="form-p-entry">
+        <input type="hidden" id="pe-kind" value="diya" />
+        <div class="form-group">
+          <label id="pe-amt-label" class="form-label" for="pe-amt">Amount (₹) *</label>
+          <input type="number" id="pe-amt" required min="1" placeholder="e.g. 5000" style="font-size:18px;font-weight:800;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pe-note">Note (Jo likhenge wahi History me dikhega)</label>
+          <input type="text" id="pe-note" placeholder="e.g. Cash diya / UPI se mila" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pe-date">Date *</label>
+          <input type="date" id="pe-date" required />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-p-entry">Cancel</button>
+          <button type="submit" id="pe-submit-btn" class="btn btn-red">Save &amp; Create Slip</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL G: RECEIPT IMAGE + WHATSAPP + A4 PRINT SLIP         -->
+  <!-- ========================================================= -->
+  <div id="modal-receipt" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:520px;display:flex;flex-direction:column;gap:14px;">
+      <div class="no-print row-between" style="padding-bottom:10px;border-bottom:1px solid var(--slate-100);">
+        <div>
+          <span style="font-size:10px;font-weight:800;color:var(--navy-900);text-transform:uppercase;">Receipt Image &amp; WhatsApp</span>
+          <h3 id="rcpt-modal-title" style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);">Official Slip</h3>
+        </div>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-receipt" style="font-size:22px;">&times;</button>
+      </div>
+
+      <!-- Canvas PNG Preview -->
+      <div class="no-print" style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:16px;padding:10px;">
+        <div class="row-between" style="margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:700;color:var(--slate-600);">Generated Slip Image (PNG)</span>
+          <button type="button" class="btn btn-light" data-action="download-png" style="min-height:36px;padding:0 10px;font-size:11px;">Download Slip Image (PNG)</button>
+        </div>
+        <img id="png-preview-img" alt="Receipt Slip" style="width:100%;border-radius:12px;border:1px solid var(--slate-200);display:block;background:#FFF;" />
+      </div>
+
+      <!-- Editable WhatsApp Message -->
+      <div class="no-print" style="background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:16px;padding:12px;">
+        <label for="wa-textarea" style="font-size:12px;font-weight:800;color:var(--emerald-700);display:block;margin-bottom:6px;">WhatsApp Message (Editable)</label>
+        <textarea id="wa-textarea" rows="3" style="background:#FFF;border-color:var(--emerald-200);font-size:13px;line-height:1.45;"></textarea>
+      </div>
+
+      <!-- Share / WhatsApp / A4 Print Buttons -->
+      <div class="no-print" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-green" data-action="share-slip">Share Image + Text</button>
+          <a id="wa-link-btn" href="#" target="_blank" rel="noopener" class="btn btn-teal">Send WhatsApp Message</a>
+        </div>
+        <button type="button" id="btn-print-a4" class="btn btn-navy" data-action="print-a4" style="width:100%;">Print A4 Slip</button>
+      </div>
+
+      <!-- A4 Printable Slip (School Mode Only; Hidden in Personal Mode) -->
+      <div id="a4-print-sheet">
+        <div class="row-between" style="align-items:flex-start;border-bottom:2px solid var(--navy-950);padding-bottom:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div class="mini-crest logo-target" style="width:42px;height:42px;">KS</div>
+            <div>
+              <h2 style="margin:0;font-size:13px;font-weight:800;color:var(--navy-950);">KRISHNA SMRITI RESIDENTIAL PUBIC SCHOOL</h2>
+              <p style="margin:2px 0 0;font-size:11px;color:var(--slate-500);">Kajaha, Laukaha, Supaul — 852110</p>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <span id="a4-type-badge" style="background:var(--navy-950);color:var(--gold-300);font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;display:inline-block;">FEE SLIP</span>
+            <p id="a4-date-txt" style="margin:4px 0 0;font-size:11px;color:var(--slate-500);"></p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:10px;font-size:12px;margin-bottom:10px;">
+          <div>
+            <span style="font-size:10px;color:var(--slate-400);display:block;">Student Name</span>
+            <strong id="a4-name" style="color:var(--navy-950);"></strong>
+            <span id="a4-sub1" style="font-size:11px;color:var(--slate-500);display:block;"></span>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:10px;color:var(--slate-400);display:block;">Guardian</span>
+            <strong id="a4-guardian" style="color:var(--slate-900);"></strong>
+            <span id="a4-sub2" style="font-size:11px;color:var(--slate-500);display:block;"></span>
+          </div>
+        </div>
+
+        <div style="background:var(--navy-50);border:1px solid #BFDBFE;border-radius:12px;padding:10px;font-size:12px;margin-bottom:10px;">
+          <div id="a4-meta-line" style="font-weight:800;color:var(--navy-900);"></div>
+          <div id="a4-note-line" style="font-weight:600;color:var(--slate-700);margin-top:4px;"></div>
+        </div>
+
+        <div id="a4-grid-boxes" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;"></div>
+
+        <div class="row-between" style="align-items:flex-end;margin-top:18px;font-size:11px;color:var(--slate-500);">
+          <div>
+            <span id="a4-ref-txt" style="font-family:monospace;font-size:10px;display:block;"></span>
+            <span style="font-size:10px;">KSRPS Principal Portal</span>
+          </div>
+          <div style="text-align:right;">
+            <div style="width:110px;border-bottom:1px solid var(--slate-400);margin-bottom:4px;margin-left:auto;"></div>
+            <strong style="color:var(--navy-950);">Principal Signature</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL H: DOCUMENT VIEWER                                  -->
+  <!-- ========================================================= -->
+  <div id="modal-viewer" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--slate-100);margin-bottom:12px;">
+        <h3 id="viewer-title" style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Document</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-viewer" style="font-size:22px;">&times;</button>
+      </div>
+      <div id="viewer-body" style="max-height:60dvh;overflow:auto;background:var(--slate-50);border-radius:14px;padding:10px;text-align:center;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-viewer">Close</button>
+        <a id="viewer-dl" download class="btn btn-navy">Download</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL I: GOOGLE APPS SCRIPT CODE                          -->
+  <!-- ========================================================= -->
+  <div id="modal-gas" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--slate-100);margin-bottom:12px;">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:var(--navy-950);">Google Apps Script (School + Personal Sync)</h3>
+        <button type="button" class="icon-btn" data-action="close-modal" data-target="modal-gas" style="font-size:22px;">&times;</button>
+      </div>
+      <textarea id="gas-code-box" readonly rows="12" style="background:#0F172A;color:#6EE7B7;font-family:monospace;font-size:11px;">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  var tabs = [
+    'Students_Master', 'Khata_History', 'Recycle_Bin',
+    'Personal_Contacts', 'Personal_Entries', 'Personal_Recycle_Bin'
+  ];
+  tabs.forEach(function(tab) {
+    var sheet = ss.getSheetByName(tab) || ss.insertSheet(tab);
+    var rows = data[tab] || [];
+    sheet.clearContents();
+    if (rows.length) {
+      var cols = Object.keys(rows[0]);
+      sheet.appendRow(cols);
+      rows.forEach(function(r) {
+        sheet.appendRow(cols.map(function(c) { return r[c] !== undefined ? r[c] : ''; }));
+      });
+    }
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function setupSundayBackup() {
+  ScriptApp.newTrigger('weeklyBackup').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(23).create();
+}
+
+function weeklyBackup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var it = DriveApp.getFoldersByName('KSRPS_Backups');
+  var folder = it.hasNext() ? it.next() : DriveApp.createFolder('KSRPS_Backups');
+  var d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  DriveApp.getFileById(ss.getId()).makeCopy('KSRPS_Backup_' + d, folder);
+}</textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+        <button type="button" class="btn btn-light" data-action="close-modal" data-target="modal-gas">Close</button>
+        <button type="button" class="btn btn-navy" data-action="copy-gas-code">Copy Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT ENGINE (SAFE STORAGE + TOUCH DELEGATION)       -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      const PASSCODE = '7342';
+      const SCHOOL_KEY = 'ksrps_school_v5';
+      const PERSONAL_KEY = 'ksrps_personal_v5';
+      const LOGO_KEY = 'ksrps_school_logo_v5';
+
+      const DOC_SLOTS = [
+        { key: 'aadhaar', title: 'Aadhaar Card' },
+        { key: 'birth', title: 'Birth Certificate' },
+        { key: 'tc', title: 'Transfer Certificate (TC)' },
+        { key: 'photo', title: 'Passport Size Photo' }
+      ];
+
+      // Safe memory-fallback localStorage helpers
+      const memStore = {};
+      function safeGet(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw !== null ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+        }
+      }
+      function safeSet(key, val) {
+        memStore[key] = val;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {
+          // Stored in memStore fallback
+        }
+      }
+
+      let schoolData = safeGet(SCHOOL_KEY, { gasUrl: '', students: [], recycleBin: [] });
+      if (!schoolData || !Array.isArray(schoolData.students)) {
+        schoolData = { gasUrl: '', students: [], recycleBin: [] };
+      }
+
+      let personalData = safeGet(PERSONAL_KEY, { people: [], recycleBin: [] });
+      if (!personalData || !Array.isArray(personalData.people)) {
+        personalData = { people: [], recycleBin: [] };
+      }
+
+      let customLogo = safeGet(LOGO_KEY, '');
+
+      // Runtime state
+      let pinBuffer = '';
+      let welcomeTimer = null;
+      let activeWs = 'school';
+      let activeSTab = 'overview';
+      let activePTab = 'overview';
+      let activeStudentId = null;
+      let activeSubTab = 'details';
+      let activePersonId = null;
+      let activePSubTab = 'khata';
+      let tempStuPhoto = '';
+      let currentPngDataUrl = '';
+      let currentPngFilename = 'Slip.png';
+      let currentWaPhone = '';
+
+      function todayIso() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso + 'T00:00:00');
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function toast(msg, tone) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast-pill';
+        el.style.background = tone === 'ok' ? '#047857' : tone === 'warn' ? '#D97706' : '#0B132B';
+        el.style.color = '#FFFFFF';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, 2300);
+      }
+
+      function show(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function hide(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function saveSchool(sync) {
+        safeSet(SCHOOL_KEY, schoolData);
+        updateBadges();
+        if (sync && schoolData.gasUrl) pushSync(true);
+      }
+
+      function savePersonal(sync) {
+        safeSet(PERSONAL_KEY, personalData);
+        updateBadges();
+        if (sync && schoolData.gasUrl) pushSync(true);
+      }
+
+      function applyLogoEverywhere() {
+        document.querySelectorAll('.logo-target').forEach(el => {
+          if (customLogo) {
+            el.innerHTML = `<img src="${customLogo}" alt="School Logo" />`;
+          } else {
+            el.textContent = 'KS';
+          }
+        });
+      }
+
+      function updateBadges() {
+        const sCount = schoolData.recycleBin.length;
+        const pCount = personalData.recycleBin.length;
+        document.getElementById('s-vault-pill').textContent = sCount;
+        document.getElementById('p-vault-pill').textContent = pCount;
+
+        const sBadge = document.getElementById('s-nav-badge');
+        sBadge.textContent = sCount;
+        sBadge.classList.toggle('hidden', sCount === 0);
+
+        const pBadge = document.getElementById('p-nav-badge');
+        pBadge.textContent = pCount;
+        pBadge.classList.toggle('hidden', pCount === 0);
+      }
+
+      // -------------------------------------------------------
+      // 1. PIN LOCK & ANIMATED WELCOME FLOW
+      // -------------------------------------------------------
+      function renderPinDots() {
+        const dots = document.querySelectorAll('#pin-dots .pin-dot');
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('filled', i < pinBuffer.length);
+        });
+      }
+
+      function handlePinDigit(digit) {
+        if (pinBuffer.length >= 4) return;
+        pinBuffer += String(digit);
+        renderPinDots();
+
+        if (pinBuffer.length === 4) {
+          if (pinBuffer === PASSCODE) {
+            setTimeout(() => {
+              hide('screen-lock');
+              const hr = new Date().getHours();
+              const greet = hr < 12 ? 'Good Morning, Principal Sir' : hr < 17 ? 'Good Afternoon, Principal Sir' : 'Good Evening, Principal Sir';
+              document.getElementById('welcome-greeting').textContent = greet;
+              show('screen-welcome');
+              clearTimeout(welcomeTimer);
+              welcomeTimer = setTimeout(finishWelcome, 1500);
+            }, 120);
+          } else {
+            const box = document.getElementById('pin-dots');
+            box.classList.remove('pin-shake');
+            void box.offsetWidth;
+            box.classList.add('pin-shake');
+            setTimeout(() => {
+              pinBuffer = '';
+              renderPinDots();
+            }, 300);
+          }
+        }
+      }
+
+      function finishWelcome() {
+        clearTimeout(welcomeTimer);
+        hide('screen-welcome');
+        show('screen-selector');
+      }
+
+      function lockPortal() {
+        clearTimeout(welcomeTimer);
+        hide('screen-app');
+        hide('screen-selector');
+        hide('screen-welcome');
+        pinBuffer = '';
+        renderPinDots();
+        show('screen-lock');
+      }
+
+      function enterWorkspace(ws) {
+        activeWs = ws === 'personal' ? 'personal' : 'school';
+        hide('screen-selector');
+        show('screen-app');
+
+        const isSchool = activeWs === 'school';
+        document.getElementById('pill-school').className = isSchool ? 'ws-pill active-school' : 'ws-pill';
+        document.getElementById('pill-personal').className = !isSchool ? 'ws-pill active-personal' : 'ws-pill';
+
+        document.getElementById('hdr-school-brand').classList.toggle('hidden', !isSchool);
+        document.getElementById('hdr-personal-brand').classList.toggle('hidden', isSchool);
+
+        document.getElementById('ws-school').classList.toggle('hidden', !isSchool);
+        document.getElementById('ws-personal').classList.toggle('hidden', isSchool);
+        document.getElementById('nav-school').classList.toggle('hidden', !isSchool);
+        document.getElementById('nav-personal').classList.toggle('hidden', isSchool);
+
+        if (isSchool) {
+          switchSchoolTab(activeSTab);
+        } else {
+          switchPersonalTab(activePTab);
+        }
+      }
+
+      // -------------------------------------------------------
+      // 2. SCHOOL CALCULATIONS & RENDERERS
+      // -------------------------------------------------------
+      function getStudentTotals(stu) {
+        let totalDue = 0;
+        let totalJama = 0;
+        (stu.khata || []).forEach(k => {
+          if (k.type === 'due') totalDue += Number(k.amount || 0);
+          if (k.type === 'paid') totalJama += Number(k.amount || 0);
+        });
+        return {
+          totalDue,
+          totalJama,
+          baki: Math.max(0, totalDue - totalJama)
+        };
+      }
+
+      function switchSchoolTab(tab) {
+        activeSTab = tab;
+        document.querySelectorAll('.s-tab-panel').forEach(p => p.classList.add('hidden'));
+        show(`s-tab-${tab}`);
+
+        document.querySelectorAll('#nav-school .nav-item').forEach(btn => {
+          btn.classList.toggle('active-school', btn.dataset.tab === tab);
+        });
+
+        if (tab === 'students') {
+          activeStudentId = null;
+          hide('s-profile-view');
+          show('s-dir-view');
+        }
+        renderSchoolAll();
+      }
+
+      function renderSchoolAll() {
+        renderSchoolOverview();
+        renderSchoolDirectory();
+        if (activeStudentId) renderStudentProfile(activeStudentId);
+        renderSchoolVault();
+        updateBadges();
+      }
+
+      function renderSchoolOverview() {
+        const today = todayIso();
+        let resCount = 0;
+        let dayCount = 0;
+        let totalBaki = 0;
+        let totalJama = 0;
+        let aajJama = 0;
+
+        const ranked = schoolData.students.map(s => {
+          if (s.mode === 'Residential') resCount++; else dayCount++;
+          const t = getStudentTotals(s);
+          totalBaki += t.baki;
+          totalJama += t.totalJama;
+          (s.khata || []).forEach(k => {
+            if (k.type === 'paid' && k.date === today) aajJama += Number(k.amount || 0);
+          });
+          return { id: s.id, name: s.name, className: s.className, mode: s.mode, guardian: s.guardian, baki: t.baki };
+        });
+
+        document.getElementById('s-kpi-students').textContent = schoolData.students.length;
+        document.getElementById('s-kpi-modes').textContent = `${resCount} Res / ${dayCount} Day`;
+        document.getElementById('s-kpi-baki').textContent = `₹${totalBaki.toLocaleString('en-IN')}`;
+        document.getElementById('s-kpi-jama').textContent = `₹${totalJama.toLocaleString('en-IN')}`;
+        document.getElementById('s-kpi-today').textContent = `₹${aajJama.toLocaleString('en-IN')}`;
+
+        const dueList = ranked.filter(x => x.baki > 0).sort((a, b) => b.baki - a.baki);
+        document.getElementById('s-baki-count-badge').textContent = `${dueList.length} Due`;
+
+        const box = document.getElementById('s-highest-baki-list');
+        if (!schoolData.students.length) {
+          box.innerHTML = `
+            <div style="border:1.5px dashed var(--slate-200);border-radius:18px;padding:24px;text-align:center;">
+              <p style="margin:0 0 12px;font-size:13px;color:var(--slate-500);font-weight:600;">Abhi koi student add nahi hai. Naya student jodne ke liye button dabayein.</p>
+              <button type="button" class="btn btn-navy" data-action="open-add-student">+ Add First Student</button>
+            </div>
+          `;
+          return;
+        }
+        if (!dueList.length) {
+          box.innerHTML = `<div style="background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:16px;padding:16px;text-align:center;font-size:13px;font-weight:800;color:var(--emerald-700);">Sabhi students ka fee clear hai (₹0 Baki)</div>`;
+          return;
+        }
+
+        box.innerHTML = dueList.map((item, idx) => `
+          <button type="button" data-action="open-student" data-id="${item.id}" style="width:100%;text-align:left;background:var(--white);border:1.5px solid var(--slate-200);border-radius:18px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              <span style="width:32px;height:32px;border-radius:10px;background:var(--rose-600);color:#FFF;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">#${idx + 1}</span>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:14px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(item.name)}</div>
+                <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">${esc(item.className)} &bull; ${esc(item.guardian)}</div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <span style="font-size:10px;font-weight:800;color:var(--rose-600);display:block;">BAKI</span>
+              <strong style="font-size:15px;font-weight:800;color:var(--rose-600);">₹${item.baki.toLocaleString('en-IN')}</strong>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      function renderSchoolDirectory() {
+        const q = (document.getElementById('s-search').value || '').trim().toLowerCase();
+        const cls = document.getElementById('s-class-filter').value;
+
+        const filtered = schoolData.students.filter(s => {
+          const okCls = cls === 'ALL' || s.className === cls;
+          const okQ = !q ||
+            s.name.toLowerCase().includes(q) ||
+            s.guardian.toLowerCase().includes(q) ||
+            s.phone.toLowerCase().includes(q) ||
+            s.village.toLowerCase().includes(q);
+          return okCls && okQ;
+        });
+
+        const listEl = document.getElementById('s-student-list');
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="card" style="text-align:center;padding:28px 16px;">
+              <p style="margin:0 0 12px;font-size:13px;color:var(--slate-500);">Koi student record nahi mila.</p>
+              <button type="button" class="btn btn-navy" data-action="open-add-student">+ Add Student</button>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(s => {
+          const t = getStudentTotals(s);
+          const avatar = s.photoData
+            ? `<img src="${s.photoData}" alt="${esc(s.name)}" style="width:48px;height:48px;border-radius:14px;object-fit:cover;flex-shrink:0;border:1px solid var(--slate-200);" />`
+            : `<div style="width:48px;height:48px;border-radius:14px;background:var(--navy-900);color:var(--gold-300);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${esc(s.name.charAt(0).toUpperCase())}</div>`;
+
+          return `
+            <button type="button" data-action="open-student" data-id="${s.id}" class="card" style="width:100%;text-align:left;padding:15px;">
+              <div class="row-between">
+                <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+                  ${avatar}
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:15px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(s.name)}</div>
+                    <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">${esc(s.className)} &bull; ${esc(s.mode)}</div>
+                  </div>
+                </div>
+                <span style="font-size:20px;color:var(--slate-400);font-weight:700;">&rsaquo;</span>
+              </div>
+              <div class="row-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--slate-100);font-size:12px;">
+                <span style="color:var(--slate-500);">Guardian: <strong style="color:var(--slate-700);">${esc(s.guardian)}</strong></span>
+                ${t.baki > 0
+                  ? `<span style="background:var(--rose-50);color:var(--rose-600);font-weight:800;padding:3px 10px;border-radius:999px;">Baki ₹${t.baki.toLocaleString('en-IN')}</span>`
+                  : `<span style="background:var(--emerald-50);color:var(--emerald-700);font-weight:800;padding:3px 10px;border-radius:999px;">Clear</span>`
+                }
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function openStudentView(id, sub) {
+        activeStudentId = id;
+        activeSubTab = sub || 'details';
+        hide('s-dir-view');
+        show('s-profile-view');
+        renderStudentProfile(id);
+      }
+
+      function renderStudentProfile(id) {
+        const s = schoolData.students.find(x => x.id === id);
+        if (!s) {
+          switchSchoolTab('students');
+          return;
+        }
+        const t = getStudentTotals(s);
+        const avatar = s.photoData
+          ? `<img src="${s.photoData}" alt="${esc(s.name)}" style="width:54px;height:54px;border-radius:16px;object-fit:cover;flex-shrink:0;border:1px solid var(--slate-200);" />`
+          : `<div style="width:54px;height:54px;border-radius:16px;background:var(--navy-950);color:var(--gold-300);font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${esc(s.name.charAt(0).toUpperCase())}</div>`;
+
+        document.getElementById('s-profile-banner').innerHTML = `
+          <div class="card row-between" style="padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+              ${avatar}
+              <div style="min-width:0;flex:1;">
+                <h2 style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(s.name)}</h2>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">${esc(s.className)} &bull; ${esc(s.mode)}</p>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <span style="font-size:10px;font-weight:800;color:var(--slate-400);display:block;">ABHI BAKI</span>
+              <strong style="font-size:16px;font-weight:800;color:${t.baki > 0 ? 'var(--rose-600)' : 'var(--emerald-700)'};">₹${t.baki.toLocaleString('en-IN')}</strong>
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('#s-profile-view .subtab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.sub === activeSubTab);
+        });
+
+        const body = document.getElementById('s-subtab-content');
+
+        if (activeSubTab === 'details') {
+          body.innerHTML = `
+            <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="background:var(--slate-50);border-radius:14px;padding:12px;">
+                <span style="font-size:11px;color:var(--slate-500);display:block;">Class &amp; Stay Mode</span>
+                <strong style="font-size:14px;color:var(--navy-950);">${esc(s.className)} (${esc(s.mode)})</strong>
+              </div>
+              <div style="background:var(--slate-50);border-radius:14px;padding:12px;">
+                <span style="font-size:11px;color:var(--slate-500);display:block;">Guardian Name</span>
+                <strong style="font-size:14px;color:var(--navy-950);">${esc(s.guardian)}</strong>
+              </div>
+              <div class="row-between" style="background:var(--slate-50);border-radius:14px;padding:12px;">
+                <div>
+                  <span style="font-size:11px;color:var(--slate-500);display:block;">Guardian Mobile</span>
+                  <strong style="font-size:14px;color:var(--navy-950);">${esc(s.phone)}</strong>
+                </div>
+                <a href="tel:${esc(s.phone)}" class="btn btn-navy" style="min-height:42px;padding:0 16px;">Call</a>
+              </div>
+              <div style="background:var(--slate-50);border-radius:14px;padding:12px;">
+                <span style="font-size:11px;color:var(--slate-500);display:block;">Village / Address</span>
+                <strong style="font-size:14px;color:var(--navy-950);">${esc(s.village)}</strong>
+              </div>
+            </div>
+          `;
+        } else if (activeSubTab === 'docs') {
+          const slots = s.docSlots || {};
+          const slotCards = DOC_SLOTS.map(slot => {
+            const uploaded = slots[slot.key];
+            return `
+              <div class="row-between" style="border:1.5px solid var(--slate-200);border-radius:16px;padding:12px 14px;">
+                <div style="min-width:0;flex:1;">
+                  <strong style="font-size:13px;color:var(--navy-950);display:block;">${esc(slot.title)}</strong>
+                  <span style="font-size:11px;color:${uploaded ? 'var(--emerald-700)' : 'var(--slate-400)'};font-weight:600;">
+                    ${uploaded ? esc(uploaded.fileName) : 'Not uploaded yet'}
+                  </span>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                  ${uploaded ? `<button type="button" class="btn btn-light" data-action="view-slot-doc" data-slot="${slot.key}" style="min-height:40px;padding:0 12px;font-size:12px;">View</button>` : ''}
+                  <label class="btn btn-navy" style="min-height:40px;padding:0 12px;font-size:12px;">
+                    ${uploaded ? 'Change' : 'Upload'}
+                    <input type="file" data-slot-upload="${slot.key}" accept="image/*,.pdf" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          const customDocs = (s.customDocs || []).map((d, i) => `
+            <div class="row-between" style="border:1.5px solid var(--slate-200);border-radius:16px;padding:12px 14px;">
+              <div style="min-width:0;flex:1;">
+                <strong style="font-size:13px;color:var(--navy-950);display:block;">${esc(d.title)}</strong>
+                <span style="font-size:11px;color:var(--slate-500);">${esc(d.fileName)}</span>
+              </div>
+              <button type="button" class="btn btn-light" data-action="view-custom-doc" data-idx="${i}" style="min-height:40px;padding:0 12px;font-size:12px;">View</button>
+            </div>
+          `).join('');
+
+          body.innerHTML = `
+            <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="row-between" style="margin-bottom:4px;">
+                <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Student Documents</h3>
+                <button type="button" class="btn btn-navy" data-action="open-doc-modal" style="min-height:40px;padding:0 12px;font-size:12px;">+ Add More Document</button>
+              </div>
+              ${slotCards}
+              ${customDocs}
+            </div>
+          `;
+        } else if (activeSubTab === 'khata') {
+          const entries = s.khata || [];
+          const recent = entries.slice(-3).reverse();
+          const recentHtml = recent.length ? recent.map((k, revIdx) => {
+            const realIdx = entries.length - 1 - revIdx;
+            const isDue = k.type === 'due';
+            return `
+              <div class="history-row">
+                <div class="history-icon ${isDue ? 'due' : 'paid'}">
+                  ${isDue
+                    ? `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 7L7 17m0 0h8m-8 0V9"/></svg>`
+                    : `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H9m8 0v8"/></svg>`
+                  }
+                </div>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:13px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(k.verbatim)}</div>
+                  <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">${fmtDate(k.date)}${k.mode ? ' • ' + esc(k.mode) : ''}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                  <strong style="font-size:14px;font-weight:800;color:${isDue ? 'var(--rose-600)' : 'var(--emerald-700)'};">
+                    ${isDue ? '+' : '-'}₹${Number(k.amount || 0).toLocaleString('en-IN')}
+                  </strong>
+                  <button type="button" class="btn btn-light" data-action="open-s-slip" data-idx="${realIdx}" style="min-height:36px;padding:0 10px;font-size:11px;">Slip</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<p style="margin:8px 0 0;font-size:12px;color:var(--slate-400);text-align:center;">Niche Red ya Green button dabakar entry karein.</p>`;
+
+          body.innerHTML = `
+            <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="row-between">
+                <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Fee Khata</h3>
+                <button type="button" class="btn btn-navy" data-action="open-s-latest-slip" style="min-height:40px;padding:0 12px;font-size:12px;">Print / Slip</button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+                <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:14px;padding:10px 6px;">
+                  <span style="font-size:10px;font-weight:700;color:var(--slate-500);display:block;">Total Fee</span>
+                  <strong style="font-size:clamp(0.9rem,3.6vw,1.25rem);font-weight:800;color:var(--navy-950);word-break:break-word;">₹${t.totalDue.toLocaleString('en-IN')}</strong>
+                </div>
+                <div style="background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:14px;padding:10px 6px;">
+                  <span style="font-size:10px;font-weight:700;color:var(--emerald-700);display:block;">Total Jama</span>
+                  <strong style="font-size:clamp(0.9rem,3.6vw,1.25rem);font-weight:800;color:var(--emerald-700);word-break:break-word;">₹${t.totalJama.toLocaleString('en-IN')}</strong>
+                </div>
+                <div style="background:var(--rose-50);border:1px solid var(--rose-200);border-radius:14px;padding:10px 6px;">
+                  <span style="font-size:10px;font-weight:700;color:var(--rose-600);display:block;">Abhi Baki</span>
+                  <strong style="font-size:clamp(0.9rem,3.6vw,1.25rem);font-weight:800;color:var(--rose-600);word-break:break-word;">₹${t.baki.toLocaleString('en-IN')}</strong>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button type="button" class="btn btn-red" data-action="open-s-due" style="min-height:54px;">+ Due / Baki Likhein</button>
+                <button type="button" class="btn btn-green" data-action="open-s-paid" style="min-height:54px;">+ Paid / Jama Likhein</button>
+              </div>
+
+              <div style="border-top:1px solid var(--slate-100);padding-top:10px;">
+                <span style="font-size:11px;font-weight:800;color:var(--slate-500);text-transform:uppercase;">Recent Entries</span>
+                ${recentHtml}
+              </div>
+            </div>
+          `;
+        } else if (activeSubTab === 'history') {
+          const entries = s.khata || [];
+          const rows = entries.length ? entries.map((k, idx) => {
+            const isDue = k.type === 'due';
+            return `
+              <div class="history-row">
+                <div class="history-icon ${isDue ? 'due' : 'paid'}">
+                  ${isDue
+                    ? `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 7L7 17m0 0h8m-8 0V9"/></svg>`
+                    : `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H9m8 0v8"/></svg>`
+                  }
+                </div>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:14px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(k.verbatim)}</div>
+                  <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">
+                    ${fmtDate(k.date)}${k.time ? ' • ' + esc(k.time) : ''}${k.mode ? ' • ' + esc(k.mode) : ''}
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                  <div style="text-align:right;">
+                    <strong style="font-size:14px;font-weight:800;color:${isDue ? 'var(--rose-600)' : 'var(--emerald-700)'};display:block;">
+                      ${isDue ? '+' : '-'}₹${Number(k.amount || 0).toLocaleString('en-IN')}
+                    </strong>
+                    <span style="font-size:10px;font-weight:800;color:${isDue ? 'var(--rose-600)' : 'var(--emerald-600)'};">
+                      ${isDue ? 'DUE' : 'PAID'}
+                    </span>
+                  </div>
+                  <button type="button" class="btn btn-light" data-action="open-s-slip" data-idx="${idx}" style="min-height:38px;padding:0 11px;font-size:11px;">Slip</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<p style="margin:12px 0;font-size:13px;color:var(--slate-400);text-align:center;">Abhi koi payment ya due history nahi hai.</p>`;
+
+          body.innerHTML = `
+            <div class="card">
+              <div style="margin-bottom:8px;">
+                <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Payment &amp; Due History</h3>
+                <p style="margin:2px 0 0;font-size:11px;color:var(--slate-500);">Jaisa Principal ne likha hai, exact permanent record</p>
+              </div>
+              ${rows}
+            </div>
+          `;
+        }
+      }
+
+      function renderSchoolVault() {
+        const list = schoolData.recycleBin;
+        document.getElementById('s-vault-list').innerHTML = list.length ? list.map(item => `
+          <div class="row-between" style="background:var(--amber-50);border:1px solid #FDE68A;border-radius:16px;padding:12px 14px;">
+            <div style="min-width:0;flex:1;">
+              <span style="font-size:10px;font-weight:800;color:var(--amber-800);text-transform:uppercase;">Deleted ${esc(item.deletedAt)}</span>
+              <div style="font-size:14px;font-weight:800;color:var(--navy-950);margin-top:2px;">${esc(item.summary)}</div>
+            </div>
+            <button type="button" class="btn btn-navy" data-action="restore-s-bin" data-bin-id="${item.binId}" style="min-height:42px;padding:0 14px;font-size:12px;">Restore</button>
+          </div>
+        `).join('') : `<p style="margin:4px 0;font-size:12px;color:var(--slate-400);">Recycle Bin is empty</p>`;
+      }
+
+      // -------------------------------------------------------
+      // 3. PERSONAL CALCULATIONS & RENDERERS (100% ISOLATED)
+      // -------------------------------------------------------
+      function getPersonTotals(person) {
+        let totalDiya = 0;
+        let totalLiya = 0;
+        (person.entries || []).forEach(e => {
+          if (e.kind === 'diya') totalDiya += Number(e.amount || 0);
+          if (e.kind === 'liya') totalLiya += Number(e.amount || 0);
+        });
+        return {
+          totalDiya,
+          totalLiya,
+          net: totalDiya - totalLiya
+        };
+      }
+
+      function switchPersonalTab(tab) {
+        activePTab = tab;
+        document.querySelectorAll('.p-tab-panel').forEach(p => p.classList.add('hidden'));
+        show(`p-tab-${tab}`);
+
+        document.querySelectorAll('#nav-personal .nav-item').forEach(btn => {
+          btn.classList.toggle('active-personal', btn.dataset.tab === tab);
+        });
+
+        if (tab === 'people') {
+          activePersonId = null;
+          hide('p-profile-view');
+          show('p-dir-view');
+        }
+        renderPersonalAll();
+      }
+
+      function renderPersonalAll() {
+        renderPersonalOverview();
+        renderPersonalDirectory();
+        if (activePersonId) renderPersonProfile(activePersonId);
+        renderPersonalVault();
+        updateBadges();
+      }
+
+      function renderPersonalOverview() {
+        const today = todayIso();
+        let mujheLena = 0;
+        let mujheDena = 0;
+        let aajLenDen = 0;
+
+        const ranked = personalData.people.map(p => {
+          const t = getPersonTotals(p);
+          if (t.net > 0) mujheLena += t.net;
+          if (t.net < 0) mujheDena += Math.abs(t.net);
+          (p.entries || []).forEach(e => {
+            if (e.date === today) aajLenDen += Number(e.amount || 0);
+          });
+          return { id: p.id, name: p.name, phone: p.phone, relation: p.relation, net: t.net, absNet: Math.abs(t.net) };
+        });
+
+        document.getElementById('p-kpi-people').textContent = personalData.people.length;
+        document.getElementById('p-kpi-lena').textContent = `₹${mujheLena.toLocaleString('en-IN')}`;
+        document.getElementById('p-kpi-dena').textContent = `₹${mujheDena.toLocaleString('en-IN')}`;
+        document.getElementById('p-kpi-today').textContent = `₹${aajLenDen.toLocaleString('en-IN')}`;
+
+        const active = ranked.filter(x => x.absNet > 0).sort((a, b) => b.absNet - a.absNet);
+        document.getElementById('p-rank-badge').textContent = `${active.length} Active`;
+
+        const box = document.getElementById('p-rank-list');
+        if (!personalData.people.length) {
+          box.innerHTML = `
+            <div style="border:1.5px dashed var(--slate-200);border-radius:18px;padding:24px;text-align:center;">
+              <p style="margin:0 0 12px;font-size:13px;color:var(--slate-500);font-weight:600;">Abhi koi personal contact add nahi hai. Naya person jodne ke liye button dabayein.</p>
+              <button type="button" class="btn btn-emerald" data-action="open-add-person">+ Add First Person</button>
+            </div>
+          `;
+          return;
+        }
+        if (!active.length) {
+          box.innerHTML = `<div style="background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:16px;padding:16px;text-align:center;font-size:13px;font-weight:800;color:var(--emerald-700);">Sabhi personal hisab clear hai (₹0)</div>`;
+          return;
+        }
+
+        box.innerHTML = active.map((item, idx) => {
+          const isLena = item.net > 0;
+          return `
+            <button type="button" data-action="open-person" data-id="${item.id}" style="width:100%;text-align:left;background:var(--white);border:1.5px solid var(--slate-200);border-radius:18px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                <span style="width:32px;height:32px;border-radius:10px;background:${isLena ? 'var(--rose-600)' : 'var(--emerald-700)'};color:#FFF;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">#${idx + 1}</span>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:14px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(item.name)}</div>
+                  <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">${esc(item.phone)}${item.relation ? ' • ' + esc(item.relation) : ''}</div>
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <span style="font-size:10px;font-weight:800;color:${isLena ? 'var(--rose-600)' : 'var(--emerald-700)'};display:block;">${isLena ? 'LENA HAI' : 'DENA HAI'}</span>
+                <strong style="font-size:15px;font-weight:800;color:${isLena ? 'var(--rose-600)' : 'var(--emerald-700)'};">₹${item.absNet.toLocaleString('en-IN')}</strong>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderPersonalDirectory() {
+        const q = (document.getElementById('p-search').value || '').trim().toLowerCase();
+        const filtered = personalData.people.filter(p =>
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.phone.toLowerCase().includes(q) ||
+          (p.relation || '').toLowerCase().includes(q)
+        );
+
+        const listEl = document.getElementById('p-people-list');
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="card" style="text-align:center;padding:28px 16px;">
+              <p style="margin:0 0 12px;font-size:13px;color:var(--slate-500);">Koi person nahi mila.</p>
+              <button type="button" class="btn btn-emerald" data-action="open-add-person">+ Add Person</button>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(p => {
+          const t = getPersonTotals(p);
+          const isLena = t.net > 0;
+          const isDena = t.net < 0;
+          return `
+            <button type="button" data-action="open-person" data-id="${p.id}" class="card" style="width:100%;text-align:left;padding:15px;">
+              <div class="row-between">
+                <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+                  <div style="width:46px;height:46px;border-radius:14px;background:var(--emerald-700);color:#FFF;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${esc(p.name.charAt(0).toUpperCase())}</div>
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:15px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(p.name)}</div>
+                    <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">${esc(p.phone)}${p.relation ? ' • ' + esc(p.relation) : ''}</div>
+                  </div>
+                </div>
+                ${isLena
+                  ? `<span style="background:var(--rose-50);color:var(--rose-600);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;flex-shrink:0;">Lena ₹${t.net.toLocaleString('en-IN')}</span>`
+                  : isDena
+                  ? `<span style="background:var(--emerald-50);color:var(--emerald-700);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;flex-shrink:0;">Dena ₹${Math.abs(t.net).toLocaleString('en-IN')}</span>`
+                  : `<span style="background:var(--slate-100);color:var(--slate-600);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;flex-shrink:0;">Clear</span>`
+                }
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function openPersonView(id) {
+        activePersonId = id;
+        activePSubTab = 'khata';
+        hide('p-dir-view');
+        show('p-profile-view');
+        renderPersonProfile(id);
+      }
+
+      function renderPersonProfile(id) {
+        const p = personalData.people.find(x => x.id === id);
+        if (!p) {
+          switchPersonalTab('people');
+          return;
+        }
+        const t = getPersonTotals(p);
+        const isLena = t.net > 0;
+        const isDena = t.net < 0;
+
+        document.getElementById('p-profile-banner').innerHTML = `
+          <div class="card row-between" style="padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+              <div style="width:48px;height:48px;border-radius:14px;background:var(--emerald-700);color:#FFF;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${esc(p.name.charAt(0).toUpperCase())}</div>
+              <div style="min-width:0;flex:1;">
+                <h2 style="margin:0;font-size:17px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(p.name)}</h2>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--slate-500);">${esc(p.phone)}${p.relation ? ' • ' + esc(p.relation) : ''}</p>
+              </div>
+            </div>
+            <a href="tel:${esc(p.phone)}" class="btn btn-navy" style="min-height:42px;padding:0 14px;flex-shrink:0;">Call</a>
+          </div>
+        `;
+
+        document.querySelectorAll('#p-profile-view .subtab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.sub === activePSubTab);
+        });
+
+        const body = document.getElementById('p-subtab-content');
+        const entries = p.entries || [];
+
+        if (activePSubTab === 'khata') {
+          body.innerHTML = `
+            <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="row-between">
+                <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Len-Den Khata</h3>
+                <button type="button" class="btn btn-emerald" data-action="open-p-latest-slip" style="min-height:40px;padding:0 12px;font-size:12px;">Slip Image / WA</button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+                <div style="background:var(--rose-50);border:1px solid var(--rose-200);border-radius:14px;padding:10px 6px;">
+                  <span style="font-size:10px;font-weight:700;color:var(--rose-600);display:block;">Total Diya</span>
+                  <strong style="font-size:clamp(0.9rem,3.6vw,1.25rem);font-weight:800;color:var(--rose-600);">₹${t.totalDiya.toLocaleString('en-IN')}</strong>
+                </div>
+                <div style="background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:14px;padding:10px 6px;">
+                  <span style="font-size:10px;font-weight:700;color:var(--emerald-700);display:block;">Total Liya</span>
+                  <strong style="font-size:clamp(0.9rem,3.6vw,1.25rem);font-weight:800;color:var(--emerald-700);">₹${t.totalLiya.toLocaleString('en-IN')}</strong>
+                </div>
+                <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:14px;padding:10px 6px;">
+                  <span style="font-size:10px;font-weight:700;color:var(--slate-600);display:block;">${isLena ? 'Lena Hai' : isDena ? 'Dena Hai' : 'Net Hisab'}</span>
+                  <strong style="font-size:clamp(0.9rem,3.6vw,1.25rem);font-weight:800;color:${isLena ? 'var(--rose-600)' : isDena ? 'var(--emerald-700)' : 'var(--slate-700)'};">₹${Math.abs(t.net).toLocaleString('en-IN')}</strong>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button type="button" class="btn btn-red" data-action="open-p-entry" data-kind="diya" style="min-height:54px;">+ Diya / Lena Hai</button>
+                <button type="button" class="btn btn-green" data-action="open-p-entry" data-kind="liya" style="min-height:54px;">+ Liya / Jama Hua</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const rows = entries.length ? entries.map((e, idx) => {
+            const isDiya = e.kind === 'diya';
+            return `
+              <div class="history-row">
+                <div class="history-icon ${isDiya ? 'due' : 'paid'}">
+                  ${isDiya
+                    ? `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 7L7 17m0 0h8m-8 0V9"/></svg>`
+                    : `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H9m8 0v8"/></svg>`
+                  }
+                </div>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:14px;font-weight:800;color:var(--navy-950);word-break:break-word;">${esc(e.verbatim)}</div>
+                  <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">${fmtDate(e.date)}${e.time ? ' • ' + esc(e.time) : ''}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                  <div style="text-align:right;">
+                    <strong style="font-size:14px;font-weight:800;color:${isDiya ? 'var(--rose-600)' : 'var(--emerald-700)'};display:block;">
+                      ₹${Number(e.amount || 0).toLocaleString('en-IN')}
+                    </strong>
+                    <span style="font-size:10px;font-weight:800;color:${isDiya ? 'var(--rose-600)' : 'var(--emerald-600)'};">
+                      ${isDiya ? 'DIYA' : 'LIYA'}
+                    </span>
+                  </div>
+                  <button type="button" class="btn btn-light" data-action="open-p-slip" data-idx="${idx}" style="min-height:38px;padding:0 11px;font-size:11px;">Slip</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<p style="margin:12px 0;font-size:13px;color:var(--slate-400);text-align:center;">Abhi koi personal len-den history nahi hai.</p>`;
+
+          body.innerHTML = `
+            <div class="card">
+              <div style="margin-bottom:8px;">
+                <h3 style="margin:0;font-size:15px;font-weight:800;color:var(--navy-950);">Personal Len-Den History</h3>
+                <p style="margin:2px 0 0;font-size:11px;color:var(--slate-500);">Exact permanent record</p>
+              </div>
+              ${rows}
+            </div>
+          `;
+        }
+      }
+
+      function renderPersonalVault() {
+        const list = personalData.recycleBin;
+        document.getElementById('p-vault-list').innerHTML = list.length ? list.map(item => `
+          <div class="row-between" style="background:var(--amber-50);border:1px solid #FDE68A;border-radius:16px;padding:12px 14px;">
+            <div style="min-width:0;flex:1;">
+              <span style="font-size:10px;font-weight:800;color:var(--amber-800);text-transform:uppercase;">Deleted ${esc(item.deletedAt)}</span>
+              <div style="font-size:14px;font-weight:800;color:var(--navy-950);margin-top:2px;">${esc(item.summary)}</div>
+            </div>
+            <button type="button" class="btn btn-emerald" data-action="restore-p-bin" data-bin-id="${item.binId}" style="min-height:42px;padding:0 14px;font-size:12px;">Restore</button>
+          </div>
+        `).join('') : `<p style="margin:4px 0;font-size:12px;color:var(--slate-400);">Personal Recycle Bin is empty</p>`;
+      }
+
+      // -------------------------------------------------------
+      // 4. HTML5 CANVAS PNG RECEIPT (SCHOOL VS 100% PRIVATE PERSONAL)
+      // -------------------------------------------------------
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function wrapLines(ctx, text, maxW) {
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let cur = '';
+        words.forEach(w => {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        });
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      // 100% Private Personal Slip Canvas (ZERO School Name, ZERO School Logo, ZERO Principal Signature)
+      function drawPersonalSlipCanvas(snap) {
+        const canvas = document.createElement('canvas');
+        const W = 900;
+        const ctx = canvas.getContext('2d');
+        ctx.font = '700 21px sans-serif';
+        const noteLines = wrapLines(ctx, `Note: ${snap.noteLine}`, W - 140);
+        const noteBoxH = 56 + noteLines.length * 30;
+        const H = 450 + noteBoxH;
+        canvas.width = W;
+        canvas.height = H;
+
+        // Clean White Background + Emerald Border
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#047857';
+        ctx.lineWidth = 6;
+        roundRect(ctx, 18, 18, W - 36, H - 36, 26);
+        ctx.stroke();
+
+        // Top Header Banner (PERSONAL HISAB SLIP ONLY)
+        ctx.fillStyle = '#064E3B';
+        roundRect(ctx, 34, 34, W - 68, 96, 18);
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 24px sans-serif';
+        ctx.fillText('PERSONAL HISAB SLIP', 56, 80);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = '600 15px sans-serif';
+        ctx.fillText('Private Len-Den Record', 56, 108);
+
+        ctx.font = '800 14px sans-serif';
+        const bw = Math.max(140, ctx.measureText(snap.badge).width + 30);
+        ctx.fillStyle = snap.isPositive ? '#059669' : '#E11D48';
+        roundRect(ctx, W - 56 - bw, 48, bw, 32, 10);
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(snap.badge, W - 56 - bw / 2, 69);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ECFDF5';
+        ctx.font = '600 15px sans-serif';
+        ctx.fillText(snap.dateStr, W - 56, 108);
+
+        // Person Details Card
+        ctx.fillStyle = '#F8FAFC';
+        roundRect(ctx, 42, 148, W - 84, 96, 16);
+        ctx.fill();
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748B';
+        ctx.font = '700 12px sans-serif';
+        ctx.fillText('PERSON NAME', 62, 174);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '800 23px sans-serif';
+        ctx.fillText(snap.name, 62, 206);
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 15px sans-serif';
+        ctx.fillText(snap.relation || 'Personal Contact', 62, 230);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748B';
+        ctx.font = '700 12px sans-serif';
+        ctx.fillText('MOBILE NUMBER', W - 62, 174);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '800 21px sans-serif';
+        ctx.fillText(snap.phone, W - 62, 206);
+
+        // Verbatim Note Box
+        ctx.fillStyle = '#ECFDF5';
+        roundRect(ctx, 42, 260, W - 84, noteBoxH, 16);
+        ctx.fill();
+        ctx.strokeStyle = '#A7F3D0';
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#065F46';
+        ctx.font = '700 21px sans-serif';
+        noteLines.forEach((ln, idx) => {
+          ctx.fillText(ln, 62, 300 + idx * 30);
+        });
+
+        // 3 Financial Cards
+        const cy = 260 + noteBoxH + 18;
+        const cw = (W - 108) / 3;
+        const palettes = {
+          amber:   { bg: '#FFFBEB', bd: '#FDE68A', fg: '#92400E' },
+          rose:    { bg: '#FFF1F2', bd: '#FECDD3', fg: '#BE123C' },
+          emerald: { bg: '#ECFDF5', bd: '#A7F3D0', fg: '#047857' }
+        };
+        snap.cards.forEach((c, i) => {
+          const pal = palettes[c.tone] || palettes.amber;
+          const cx = 42 + i * (cw + 12);
+          ctx.fillStyle = pal.bg;
+          roundRect(ctx, cx, cy, cw, 108, 16);
+          ctx.fill();
+          ctx.strokeStyle = pal.bd;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pal.fg;
+          ctx.font = '700 14px sans-serif';
+          ctx.fillText(c.label, cx + cw / 2, cy + 36);
+          ctx.font = '800 25px sans-serif';
+          ctx.fillText(c.value, cx + cw / 2, cy + 78);
+        });
+
+        // Minimal Footer (ONLY Ref No — NO Principal Signature, NO School Branding)
+        const fy = H - 36;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 13px monospace';
+        ctx.fillText(`Ref: ${snap.refNo}`, 46, fy);
+
+        return Promise.resolve(canvas.toDataURL('image/png'));
+      }
+
+      // Official School Slip Canvas (With School Logo, School Name, Address & Principal Signature)
+      function drawSchoolSlipCanvas(snap) {
+        return new Promise(resolve => {
+          const canvas = document.createElement('canvas');
+          const W = 920;
+          const ctx = canvas.getContext('2d');
+          ctx.font = '700 20px sans-serif';
+          const noteLines = wrapLines(ctx, `Note: ${snap.noteLine}`, W - 140);
+          const boxH = 84 + noteLines.length * 28;
+          const H = 530 + boxH;
+          canvas.width = W;
+          canvas.height = H;
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = '#0B132B';
+          ctx.lineWidth = 6;
+          roundRect(ctx, 18, 18, W - 36, H - 36, 26);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0B132B';
+          roundRect(ctx, 34, 34, W - 68, 122, 18);
+          ctx.fill();
+
+          const finishDraw = (img) => {
+            if (img) {
+              ctx.save();
+              roundRect(ctx, 52, 52, 86, 86, 16);
+              ctx.clip();
+              ctx.drawImage(img, 52, 52, 86, 86);
+              ctx.restore();
+            } else {
+              ctx.fillStyle = '#FCD34D';
+              roundRect(ctx, 52, 52, 86, 86, 16);
+              ctx.fill();
+              ctx.fillStyle = '#0B132B';
+              ctx.font = '800 32px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('KS', 95, 106);
+            }
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 21px sans-serif';
+            ctx.fillText('KRISHNA SMRITI RESIDENTIAL', 156, 84);
+            ctx.fillText('PUBIC SCHOOL', 156, 112);
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '600 15px sans-serif';
+            ctx.fillText('Kajaha, Laukaha, Supaul — 852110', 156, 139);
+
+            ctx.font = '800 14px sans-serif';
+            const bw = Math.max(155, ctx.measureText(snap.badge).width + 30);
+            ctx.fillStyle = snap.isPositive ? '#059669' : '#E11D48';
+            roundRect(ctx, W - 52 - bw, 52, bw, 34, 10);
+            ctx.fill();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(snap.badge, W - 52 - bw / 2, 74);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = '600 15px sans-serif';
+            ctx.fillText(snap.dateStr, W - 52, 115);
+
+            // Student & Guardian Card
+            ctx.fillStyle = '#F8FAFC';
+            roundRect(ctx, 42, 174, W - 84, 106, 16);
+            ctx.fill();
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#64748B';
+            ctx.font = '700 13px sans-serif';
+            ctx.fillText('STUDENT NAME', 62, 200);
+            ctx.fillStyle = '#0B132B';
+            ctx.font = '800 22px sans-serif';
+            ctx.fillText(snap.name, 62, 230);
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 16px sans-serif';
+            ctx.fillText(snap.sub1, 62, 258);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#64748B';
+            ctx.font = '700 13px sans-serif';
+            ctx.fillText('GUARDIAN', W - 62, 200);
+            ctx.fillStyle = '#0B132B';
+            ctx.font = '800 21px sans-serif';
+            ctx.fillText(snap.guardian, W - 62, 230);
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 16px sans-serif';
+            ctx.fillText(snap.sub2, W - 62, 258);
+
+            // Situation Box
+            ctx.fillStyle = '#EFF6FF';
+            roundRect(ctx, 42, 298, W - 84, boxH, 16);
+            ctx.fill();
+            ctx.strokeStyle = '#BFDBFE';
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#1E3A8A';
+            ctx.font = '800 17px sans-serif';
+            ctx.fillText(snap.metaLine, 62, 330);
+
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '700 20px sans-serif';
+            noteLines.forEach((ln, idx) => {
+              ctx.fillText(ln, 62, 368 + idx * 28);
+            });
+
+            // 3 Financial Cards
+            const cy = 298 + boxH + 18;
+            const cw = (W - 108) / 3;
+            const palettes = {
+              amber:   { bg: '#FFFBEB', bd: '#FDE68A', fg: '#92400E' },
+              rose:    { bg: '#FFF1F2', bd: '#FECDD3', fg: '#BE123C' },
+              emerald: { bg: '#ECFDF5', bd: '#A7F3D0', fg: '#047857' }
+            };
+            snap.cards.forEach((c, i) => {
+              const pal = palettes[c.tone] || palettes.amber;
+              const cx = 42 + i * (cw + 12);
+              ctx.fillStyle = pal.bg;
+              roundRect(ctx, cx, cy, cw, 110, 16);
+              ctx.fill();
+              ctx.strokeStyle = pal.bd;
+              ctx.stroke();
+
+              ctx.textAlign = 'center';
+              ctx.fillStyle = pal.fg;
+              ctx.font = '700 14px sans-serif';
+              ctx.fillText(c.label, cx + cw / 2, cy + 36);
+              ctx.font = '800 25px sans-serif';
+              ctx.fillText(c.value, cx + cw / 2, cy + 80);
+            });
+
+            // School Footer + Principal Signature
+            const fy = H - 42;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#64748B';
+            ctx.font = '600 13px monospace';
+            ctx.fillText(`Ref: ${snap.refNo}`, 46, fy - 20);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 13px sans-serif';
+            ctx.fillText('KRISHNA SMRITI RESIDENTIAL PUBIC SCHOOL', 46, fy);
+
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(W - 250, fy - 24);
+            ctx.lineTo(W - 46, fy - 24);
+            ctx.stroke();
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#0B132B';
+            ctx.font = '800 16px sans-serif';
+            ctx.fillText('Principal Signature', W - 46, fy);
+
+            resolve(canvas.toDataURL('image/png'));
+          };
+
+          if (customLogo) {
+            const img = new Image();
+            img.onload = () => finishDraw(img);
+            img.onerror = () => finishDraw(null);
+            img.src = customLogo;
+          } else {
+            finishDraw(null);
+          }
+        });
+      }
+
+      function buildSchoolSlip(stu, entryIdx) {
+        const list = stu.khata || [];
+        const hasIdx = list.length > 0 && entryIdx >= 0 && entryIdx < list.length;
+        const item = hasIdx ? list[entryIdx] : null;
+
+        let prevDue = 0;
+        let prevJama = 0;
+        if (hasIdx) {
+          for (let i = 0; i < entryIdx; i++) {
+            if (list[i].type === 'due') prevDue += Number(list[i].amount || 0);
+            if (list[i].type === 'paid') prevJama += Number(list[i].amount || 0);
+          }
+        }
+        const pichhlaBaki = Math.max(0, prevDue - prevJama);
+        const amt = item ? Number(item.amount || 0) : 0;
+        const isDue = item ? item.type === 'due' : false;
+        const isPurana = item && item.category === 'Previous Pending Fees (Purana Baki)';
+
+        let box1Label = 'Pichhla / Purana Baki';
+        let box1Val = `₹${pichhlaBaki.toLocaleString('en-IN')}`;
+        let box2Label = 'Current Fee (+)';
+        let box2Val = '₹0';
+        let box2Tone = 'rose';
+        let abhiKulBaki = pichhlaBaki;
+
+        const totals = getStudentTotals(stu);
+
+        if (!hasIdx) {
+          box1Label = 'Total Fee';
+          box1Val = `₹${totals.totalDue.toLocaleString('en-IN')}`;
+          box2Label = 'Total Jama';
+          box2Val = `₹${totals.totalJama.toLocaleString('en-IN')}`;
+          box2Tone = 'emerald';
+          abhiKulBaki = totals.baki;
+        } else if (isDue) {
+          if (isPurana) {
+            box1Val = `₹${(pichhlaBaki + amt).toLocaleString('en-IN')}`;
+            box2Val = '₹0';
+          } else {
+            box2Val = `₹${amt.toLocaleString('en-IN')}`;
+          }
+          abhiKulBaki = pichhlaBaki + amt;
+        } else {
+          box2Label = 'Abhi Jama Hua (-)';
+          box2Val = `₹${amt.toLocaleString('en-IN')}`;
+          box2Tone = 'emerald';
+          abhiKulBaki = Math.max(0, pichhlaBaki - amt);
+        }
+
+        // Context-aware natural WhatsApp message (never outputs "₹0 jama ho gaya hai")
+        let waMsg = `Namaste ${stu.guardian},\nKRISHNA SMRITI RESIDENTIAL PUBIC SCHOOL se ${stu.name} (${stu.className}) ka fee update:\n`;
+        if (!hasIdx) {
+          if (totals.totalJama === 0 && totals.baki > 0) {
+            waMsg += `Abhi tak koi bhi rupya jama nahi hua hai, isliye kul ₹${totals.baki.toLocaleString('en-IN')} baki hai. Kripya samay par jama kar dein.`;
+          } else if (totals.baki === 0) {
+            waMsg += `Kul ₹${totals.totalJama.toLocaleString('en-IN')} jama ho gaya hai. Abhi koi baki nahi hai (NIL).`;
+          } else {
+            waMsg += `Kul ₹${totals.totalDue.toLocaleString('en-IN')} me se ₹${totals.totalJama.toLocaleString('en-IN')} jama ho gaya hai. Abhi ₹${totals.baki.toLocaleString('en-IN')} baki hai.`;
+          }
+        } else if (isDue) {
+          const desc = item.verbatim || 'Fee';
+          if (prevJama === 0) {
+            waMsg += `${desc} ke ₹${amt.toLocaleString('en-IN')} jode gaye hain. Abhi tak koi bhi rupya jama nahi hua hai, isliye ab kul ₹${abhiKulBaki.toLocaleString('en-IN')} baki hai. Kripya samay par jama kar dein.`;
+          } else if (pichhlaBaki > 0) {
+            waMsg += `${desc} (₹${amt.toLocaleString('en-IN')}) aur pichhla baki ₹${pichhlaBaki.toLocaleString('en-IN')} milakar ab kul ₹${abhiKulBaki.toLocaleString('en-IN')} baki hai.`;
+          } else {
+            waMsg += `${desc} ke ₹${amt.toLocaleString('en-IN')} jode gaye hain. Ab kul ₹${abhiKulBaki.toLocaleString('en-IN')} baki hai.`;
+          }
+        } else {
+          const via = item.mode ? ` (${item.mode})` : '';
+          if (abhiKulBaki === 0) {
+            waMsg += `Aaj ₹${amt.toLocaleString('en-IN')}${via} jama ho gaya hai. Ab koi baki nahi hai (NIL).`;
+          } else {
+            waMsg += `Aaj ₹${amt.toLocaleString('en-IN')}${via} jama ho gaya hai. Ab ₹${abhiKulBaki.toLocaleString('en-IN')} baki hai.`;
+          }
+        }
+        waMsg += `\nDhanyavaad — Principal.`;
+
+        return {
+          modeType: 'school',
+          isPositive: hasIdx ? !isDue : totals.baki === 0,
+          badge: hasIdx ? (isDue ? 'DUE SLIP' : 'PAYMENT RECEIPT') : 'FEE SUMMARY',
+          dateStr: item ? fmtDate(item.date) : fmtDate(todayIso()),
+          refNo: item ? item.id : `KSRPS-${stu.id}`,
+          name: stu.name,
+          sub1: `${stu.className} (${stu.mode})`,
+          guardian: stu.guardian,
+          sub2: `${stu.phone} | ${stu.village}`,
+          phone: stu.phone,
+          metaLine: item
+            ? `Category: ${item.category || (isDue ? 'School Fee Due' : 'Fee Jama')}  •  Period: ${item.period || 'General'}`
+            : 'Complete Fee Khata Summary',
+          noteLine: item ? item.verbatim : `Total Fee ₹${totals.totalDue.toLocaleString('en-IN')}, Total Jama ₹${totals.totalJama.toLocaleString('en-IN')}`,
+          cards: [
+            { label: box1Label, value: box1Val, tone: 'amber' },
+            { label: box2Label, value: box2Val, tone: box2Tone },
+            {
+              label: 'Abhi Kul Baki',
+              value: abhiKulBaki === 0 ? 'NIL / CLEAR' : `₹${abhiKulBaki.toLocaleString('en-IN')}`,
+              tone: abhiKulBaki === 0 ? 'emerald' : 'rose'
+            }
+          ],
+          waMsg
+        };
+      }
+
+      function buildPersonalSlip(person, entryIdx) {
+        const list = person.entries || [];
+        const hasIdx = list.length > 0 && entryIdx >= 0 && entryIdx < list.length;
+        const item = hasIdx ? list[entryIdx] : null;
+        const totals = getPersonTotals(person);
+
+        let prevDiya = 0;
+        let prevLiya = 0;
+        if (hasIdx) {
+          for (let i = 0; i < entryIdx; i++) {
+            if (list[i].kind === 'diya') prevDiya += Number(list[i].amount || 0);
+            if (list[i].kind === 'liya') prevLiya += Number(list[i].amount || 0);
+          }
+        }
+        const prevNet = prevDiya - prevLiya;
+        const amt = item ? Number(item.amount || 0) : 0;
+        const isDiya = item ? item.kind === 'diya' : true;
+        const afterNet = hasIdx ? (isDiya ? prevNet + amt : prevNet - amt) : totals.net;
+
+        const netLabel = afterNet > 0 ? 'Lena Hai' : afterNet < 0 ? 'Dena Hai' : 'CLEAR';
+        const netText = afterNet === 0 ? 'NIL / CLEAR' : `₹${Math.abs(afterNet).toLocaleString('en-IN')}`;
+
+        // 100% Private WhatsApp Message (ZERO School Name, ZERO Principal mention)
+        const waMsg = hasIdx
+          ? `Namaste ${person.name},\nHisab update (${fmtDate(item.date)}): ${item.verbatim} — ₹${amt.toLocaleString('en-IN')} (${isDiya ? 'Diya' : 'Liya'}). Ab net hisab: ${netLabel} ${netText}.`
+          : `Namaste ${person.name},\nHisab summary: Total Diya ₹${totals.totalDiya.toLocaleString('en-IN')}, Total Liya ₹${totals.totalLiya.toLocaleString('en-IN')}. Ab net hisab: ${netLabel} ${netText}.`;
+
+        return {
+          modeType: 'personal',
+          isPositive: hasIdx ? !isDiya : afterNet <= 0,
+          badge: hasIdx ? (isDiya ? 'DIYA SLIP' : 'LIYA SLIP') : 'HISAB SUMMARY',
+          dateStr: item ? fmtDate(item.date) : fmtDate(todayIso()),
+          refNo: item ? item.id : `PER-${person.id}`,
+          name: person.name,
+          relation: person.relation || 'Personal Contact',
+          phone: person.phone,
+          noteLine: item ? item.verbatim : `Net Balance: ${netLabel} ${netText}`,
+          cards: [
+            {
+              label: hasIdx ? 'Pichhla Hisab' : 'Total Diya',
+              value: hasIdx ? (prevNet === 0 ? '₹0' : `₹${Math.abs(prevNet).toLocaleString('en-IN')}`) : `₹${totals.totalDiya.toLocaleString('en-IN')}`,
+              tone: 'amber'
+            },
+            {
+              label: hasIdx ? (isDiya ? 'Abhi Diya (+)' : 'Abhi Liya (-)') : 'Total Liya',
+              value: hasIdx ? `₹${amt.toLocaleString('en-IN')}` : `₹${totals.totalLiya.toLocaleString('en-IN')}`,
+              tone: hasIdx ? (isDiya ? 'rose' : 'emerald') : 'emerald'
+            },
+            {
+              label: netLabel,
+              value: netText,
+              tone: afterNet > 0 ? 'rose' : 'emerald'
+            }
+          ],
+          waMsg
+        };
+      }
+
+      async function openReceiptModal(snap) {
+        const digits = String(snap.phone || '').replace(/\D/g, '');
+        currentWaPhone = digits.length === 10 ? `91${digits}` : digits;
+
+        const isPersonal = snap.modeType === 'personal';
+        document.getElementById('rcpt-modal-title').textContent = isPersonal ? 'Personal Hisab Slip' : 'Official School Slip';
+        document.getElementById('wa-textarea').value = snap.waMsg;
+        syncWaHref();
+
+        // Hide A4 School Print Sheet & Print button in Personal Mode so School branding never appears
+        document.getElementById('a4-print-sheet').classList.toggle('hidden', isPersonal);
+        document.getElementById('btn-print-a4').classList.toggle('hidden', isPersonal);
+
+        if (!isPersonal) {
+          document.getElementById('a4-type-badge').textContent = snap.badge;
+          document.getElementById('a4-date-txt').textContent = snap.dateStr;
+          document.getElementById('a4-name').textContent = snap.name;
+          document.getElementById('a4-sub1').textContent = snap.sub1;
+          document.getElementById('a4-guardian').textContent = snap.guardian;
+          document.getElementById('a4-sub2').textContent = snap.sub2;
+          document.getElementById('a4-meta-line').textContent = snap.metaLine;
+          document.getElementById('a4-note-line').textContent = `Note: ${snap.noteLine}`;
+          document.getElementById('a4-ref-txt').textContent = `Ref: ${snap.refNo}`;
+
+          const toneCss = {
+            amber:   'background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;',
+            rose:    'background:#FFF1F2;border:1px solid #FECDD3;color:#E11D48;',
+            emerald: 'background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;'
+          };
+          document.getElementById('a4-grid-boxes').innerHTML = snap.cards.map(c => `
+            <div style="${toneCss[c.tone] || toneCss.amber}border-radius:12px;padding:10px 6px;">
+              <span style="font-size:10px;font-weight:700;display:block;">${esc(c.label)}</span>
+              <strong style="font-size:13px;font-weight:800;display:block;margin-top:3px;">${esc(c.value)}</strong>
+            </div>
+          `).join('');
+          applyLogoEverywhere();
+        }
+
+        show('modal-receipt');
+
+        currentPngFilename = `${snap.name.replace(/\s+/g, '_')}_Slip_${todayIso()}.png`;
+        currentPngDataUrl = isPersonal
+          ? await drawPersonalSlipCanvas(snap)
+          : await drawSchoolSlipCanvas(snap);
+        document.getElementById('png-preview-img').src = currentPngDataUrl;
+      }
+
+      function syncWaHref() {
+        const msg = document.getElementById('wa-textarea').value.trim();
+        document.getElementById('wa-link-btn').href = `https://wa.me/${currentWaPhone}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function downloadCurrentPng() {
+        if (!currentPngDataUrl) return;
+        const a = document.createElement('a');
+        a.href = currentPngDataUrl;
+        a.download = currentPngFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      async function shareSlipImageAndText() {
+        const msg = document.getElementById('wa-textarea').value.trim();
+        try {
+          if (currentPngDataUrl && typeof navigator.share === 'function') {
+            const resp = await fetch(currentPngDataUrl);
+            const blob = await resp.blob();
+            const file = new File([blob], currentPngFilename, { type: 'image/png' });
+            if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'Hisab Slip',
+                text: msg
+              });
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        downloadCurrentPng();
+        toast('Slip downloaded — opening WhatsApp', 'ok');
+        window.open(`https://wa.me/${currentWaPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      }
+
+      // -------------------------------------------------------
+      // 5. GOOGLE SHEETS SYNC & BACKUPS
+      // -------------------------------------------------------
+      async function pushSync(silent) {
+        if (!schoolData.gasUrl) {
+          if (!silent) toast('Paste Apps Script URL first', 'warn');
+          return;
+        }
+        try {
+          await fetch(schoolData.gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              Students_Master: schoolData.students.map(s => ({
+                id: s.id, name: s.name, className: s.className, mode: s.mode,
+                guardian: s.guardian, phone: s.phone, village: s.village
+              })),
+              Khata_History: schoolData.students.flatMap(s => (s.khata || []).map(k => ({
+                studentId: s.id, studentName: s.name, ...k
+              }))),
+              Recycle_Bin: schoolData.recycleBin.map(r => ({
+                binId: r.binId, deletedAt: r.deletedAt, summary: r.summary
+              })),
+              Personal_Contacts: personalData.people.map(p => ({
+                id: p.id, name: p.name, phone: p.phone, relation: p.relation
+              })),
+              Personal_Entries: personalData.people.flatMap(p => (p.entries || []).map(e => ({
+                personId: p.id, personName: p.name, ...e
+              }))),
+              Personal_Recycle_Bin: personalData.recycleBin.map(r => ({
+                binId: r.binId, deletedAt: r.deletedAt, summary: r.summary
+              }))
+            })
+          });
+          if (!silent) toast('Synced with Google Sheet', 'ok');
+        } catch (err) {
+          if (!silent) toast('Sync error — check URL', 'warn');
+        }
+      }
+
+      function exportJson(dataObj, filename) {
+        const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast('Backup downloaded', 'ok');
+      }
+
+      // -------------------------------------------------------
+      // 6. GLOBAL EVENT DELEGATION (100% TOUCH RELIABLE)
+      // -------------------------------------------------------
+      document.addEventListener('click', (e) => {
+        try {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const act = btn.dataset.action;
+
+          if (act === 'pin-digit') {
+            handlePinDigit(btn.dataset.val);
+          } else if (act === 'pin-clear') {
+            pinBuffer = '';
+            renderPinDots();
+          } else if (act === 'pin-back') {
+            pinBuffer = pinBuffer.slice(0, -1);
+            renderPinDots();
+          } else if (act === 'skip-welcome') {
+            finishWelcome();
+          } else if (act === 'select-ws') {
+            enterWorkspace(btn.dataset.ws);
+          } else if (act === 'lock-app') {
+            lockPortal();
+          } else if (act === 'pick-logo') {
+            document.getElementById('input-logo-file').click();
+          } else if (act === 'close-modal') {
+            hide(btn.dataset.target);
+          } else if (act === 'set-s-tab') {
+            switchSchoolTab(btn.dataset.tab);
+          } else if (act === 'set-p-tab') {
+            switchPersonalTab(btn.dataset.tab);
+          } else if (act === 'open-add-student') {
+            document.getElementById('form-student').reset();
+            document.getElementById('stu-id').value = '';
+            document.getElementById('m-stu-title').textContent = '+ Add Student';
+            tempStuPhoto = '';
+            document.getElementById('stu-photo-preview').textContent = 'KS';
+            show('modal-student');
+          } else if (act === 'open-edit-student') {
+            const s = schoolData.students.find(x => x.id === activeStudentId);
+            if (!s) return;
+            document.getElementById('stu-id').value = s.id;
+            document.getElementById('m-stu-title').textContent = 'Edit Student';
+            document.getElementById('stu-name').value = s.name;
+            document.getElementById('stu-class').value = s.className;
+            document.getElementById('stu-mode').value = s.mode;
+            document.getElementById('stu-guardian').value = s.guardian;
+            document.getElementById('stu-phone').value = s.phone;
+            document.getElementById('stu-village').value = s.village;
+            tempStuPhoto = s.photoData || '';
+            const pv = document.getElementById('stu-photo-preview');
+            pv.innerHTML = tempStuPhoto ? `<img src="${tempStuPhoto}" style="width:100%;height:100%;object-fit:cover;" />` : esc(s.name.charAt(0).toUpperCase());
+            show('modal-student');
+          } else if (act === 'move-s-vault') {
+            const idx = schoolData.students.findIndex(x => x.id === activeStudentId);
+            if (idx === -1) return;
+            const removed = schoolData.students.splice(idx, 1)[0];
+            schoolData.recycleBin.unshift({
+              binId: `SBIN-${Date.now()}`,
+              deletedAt: fmtDate(todayIso()),
+              summary: `${removed.name} (${removed.className})`,
+              payload: removed
+            });
+            saveSchool(true);
+            switchSchoolTab('students');
+            toast('Moved to Recycle Bin', 'warn');
+          } else if (act === 'restore-s-bin') {
+            const idx = schoolData.recycleBin.findIndex(x => x.binId === btn.dataset.binId);
+            if (idx === -1) return;
+            const item = schoolData.recycleBin.splice(idx, 1)[0];
+            schoolData.students.unshift(item.payload);
+            saveSchool(true);
+            renderSchoolAll();
+            toast('Student restored', 'ok');
+          } else if (act === 'open-student') {
+            switchSchoolTab('students');
+            openStudentView(btn.dataset.id, 'details');
+          } else if (act === 'back-s-dir') {
+            switchSchoolTab('students');
+          } else if (act === 'set-s-subtab') {
+            activeSubTab = btn.dataset.sub;
+            renderStudentProfile(activeStudentId);
+          } else if (act === 'open-doc-modal') {
+            document.getElementById('form-doc').reset();
+            show('modal-doc');
+          } else if (act === 'view-slot-doc') {
+            const s = schoolData.students.find(x => x.id === activeStudentId);
+            const doc = s && s.docSlots ? s.docSlots[btn.dataset.slot] : null;
+            if (!doc) return;
+            openDocViewer(doc);
+          } else if (act === 'view-custom-doc') {
+            const s = schoolData.students.find(x => x.id === activeStudentId);
+            const doc = s && s.customDocs ? s.customDocs[Number(btn.dataset.idx)] : null;
+            if (!doc) return;
+            openDocViewer(doc);
+          } else if (act === 'open-s-due') {
+            document.getElementById('form-s-due').reset();
+            document.getElementById('s-due-date').value = todayIso();
+            show('modal-s-due');
+          } else if (act === 'fill-period') {
+            document.getElementById('s-due-period').value = btn.dataset.val;
+          } else if (act === 'open-s-paid') {
+            const s = schoolData.students.find(x => x.id === activeStudentId);
+            const t = s ? getStudentTotals(s) : { baki: 0 };
+            document.getElementById('form-s-paid').reset();
+            document.getElementById('s-paid-amt').value = t.baki > 0 ? t.baki : '';
+            document.getElementById('s-paid-date').value = todayIso();
+            show('modal-s-paid');
+          } else if (act === 'open-s-slip') {
+            const s = schoolData.students.find(x => x.id === activeStudentId);
+            if (!s) return;
+            openReceiptModal(buildSchoolSlip(s, Number(btn.dataset.idx)));
+          } else if (act === 'open-s-latest-slip') {
+            const s = schoolData.students.find(x => x.id === activeStudentId);
+            if (!s) return;
+            const last = (s.khata || []).length - 1;
+            openReceiptModal(buildSchoolSlip(s, last));
+          } else if (act === 'open-add-person') {
+            document.getElementById('form-person').reset();
+            document.getElementById('per-id').value = '';
+            document.getElementById('m-per-title').textContent = '+ Add Person';
+            show('modal-person');
+          } else if (act === 'open-edit-person') {
+            const p = personalData.people.find(x => x.id === activePersonId);
+            if (!p) return;
+            document.getElementById('per-id').value = p.id;
+            document.getElementById('m-per-title').textContent = 'Edit Person';
+            document.getElementById('per-name').value = p.name;
+            document.getElementById('per-phone').value = p.phone;
+            document.getElementById('per-relation').value = p.relation || '';
+            show('modal-person');
+          } else if (act === 'move-p-vault') {
+            const idx = personalData.people.findIndex(x => x.id === activePersonId);
+            if (idx === -1) return;
+            const removed = personalData.people.splice(idx, 1)[0];
+            personalData.recycleBin.unshift({
+              binId: `PBIN-${Date.now()}`,
+              deletedAt: fmtDate(todayIso()),
+              summary: `${removed.name} (${removed.phone})`,
+              payload: removed
+            });
+            savePersonal(true);
+            switchPersonalTab('people');
+            toast('Moved to Personal Vault', 'warn');
+          } else if (act === 'restore-p-bin') {
+            const idx = personalData.recycleBin.findIndex(x => x.binId === btn.dataset.binId);
+            if (idx === -1) return;
+            const item = personalData.recycleBin.splice(idx, 1)[0];
+            personalData.people.unshift(item.payload);
+            savePersonal(true);
+            renderPersonalAll();
+            toast('Person restored', 'ok');
+          } else if (act === 'open-person') {
+            switchPersonalTab('people');
+            openPersonView(btn.dataset.id);
+          } else if (act === 'back-p-dir') {
+            switchPersonalTab('people');
+          } else if (act === 'set-p-subtab') {
+            activePSubTab = btn.dataset.sub;
+            renderPersonProfile(activePersonId);
+          } else if (act === 'open-p-entry') {
+            const kind = btn.dataset.kind === 'liya' ? 'liya' : 'diya';
+            const isDiya = kind === 'diya';
+            document.getElementById('form-p-entry').reset();
+            document.getElementById('pe-kind').value = kind;
+            document.getElementById('pe-date').value = todayIso();
+            document.getElementById('pe-badge').style.color = isDiya ? 'var(--rose-600)' : 'var(--emerald-700)';
+            document.getElementById('pe-heading').textContent = isDiya ? '+ Diya / Lena Hai' : '+ Liya / Jama Hua';
+            document.getElementById('pe-amt-label').style.color = isDiya ? 'var(--rose-600)' : 'var(--emerald-700)';
+            document.getElementById('pe-amt').style.color = isDiya ? 'var(--rose-600)' : 'var(--emerald-700)';
+            const sub = document.getElementById('pe-submit-btn');
+            sub.className = isDiya ? 'btn btn-red' : 'btn btn-green';
+            show('modal-p-entry');
+          } else if (act === 'open-p-slip') {
+            const p = personalData.people.find(x => x.id === activePersonId);
+            if (!p) return;
+            openReceiptModal(buildPersonalSlip(p, Number(btn.dataset.idx)));
+          } else if (act === 'open-p-latest-slip') {
+            const p = personalData.people.find(x => x.id === activePersonId);
+            if (!p) return;
+            const last = (p.entries || []).length - 1;
+            openReceiptModal(buildPersonalSlip(p, last));
+          } else if (act === 'download-png') {
+            downloadCurrentPng();
+            toast('Slip PNG downloaded', 'ok');
+          } else if (act === 'share-slip') {
+            shareSlipImageAndText();
+          } else if (act === 'print-a4') {
+            window.print();
+          } else if (act === 'save-sync-gas') {
+            schoolData.gasUrl = document.getElementById('gas-url-input').value.trim();
+            saveSchool(false);
+            pushSync(false);
+          } else if (act === 'open-gas-modal') {
+            show('modal-gas');
+          } else if (act === 'copy-gas-code') {
+            const box = document.getElementById('gas-code-box');
+            box.select();
+            document.execCommand('copy');
+            toast('Apps Script copied', 'ok');
+          } else if (act === 'export-s-json') {
+            exportJson(schoolData, `KSRPS_School_Backup_${todayIso()}.json`);
+          } else if (act === 'export-p-json') {
+            exportJson(personalData, `Personal_Hisab_Backup_${todayIso()}.json`);
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      });
+
+      function openDocViewer(doc) {
+        document.getElementById('viewer-title').textContent = `${doc.title} (${doc.fileName})`;
+        const dl = document.getElementById('viewer-dl');
+        dl.href = doc.dataUrl;
+        dl.download = doc.fileName;
+        document.getElementById('viewer-body').innerHTML = (doc.type || '').startsWith('image/')
+          ? `<img src="${doc.dataUrl}" alt="${esc(doc.title)}" style="max-width:100%;max-height:55dvh;border-radius:12px;" />`
+          : `<iframe src="${doc.dataUrl}" style="width:100%;height:52dvh;border:0;border-radius:12px;"></iframe>`;
+        show('modal-viewer');
+      }
+
+      // File upload listeners
+      document.getElementById('input-logo-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 220 / Math.max(img.width, img.height));
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            customLogo = c.toDataURL('image/png');
+            safeSet(LOGO_KEY, customLogo);
+            applyLogoEverywhere();
+            toast('School logo updated', 'ok');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('stu-photo-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 220 / Math.max(img.width, img.height));
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            tempStuPhoto = c.toDataURL('image/jpeg', 0.8);
+            document.getElementById('stu-photo-preview').innerHTML = `<img src="${tempStuPhoto}" style="width:100%;height:100%;object-fit:cover;" />`;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.addEventListener('change', (e) => {
+        const slotKey = e.target.dataset ? e.target.dataset.slotUpload : '';
+        if (slotKey) {
+          const file = e.target.files[0];
+          const s = schoolData.students.find(x => x.id === activeStudentId);
+          const meta = DOC_SLOTS.find(x => x.key === slotKey);
+          if (!file || !s || !meta) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            s.docSlots = s.docSlots || {};
+            s.docSlots[slotKey] = {
+              title: meta.title,
+              fileName: file.name,
+              type: file.type || 'application/octet-stream',
+              dataUrl: ev.target.result
+            };
+            if (slotKey === 'photo' && (file.type || '').startsWith('image/')) {
+              s.photoData = ev.target.result;
+            }
+            saveSchool(true);
+            renderStudentProfile(activeStudentId);
+            toast(`${meta.title} uploaded`, 'ok');
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        } else if (e.target.id === 's-class-filter') {
+          renderSchoolDirectory();
+        }
+      });
+
+      document.getElementById('s-search').addEventListener('input', renderSchoolDirectory);
+      document.getElementById('p-search').addEventListener('input', renderPersonalDirectory);
+      document.getElementById('wa-textarea').addEventListener('input', syncWaHref);
+
+      // Form submissions
+      document.getElementById('form-student').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('stu-id').value;
+        const payload = {
+          name: document.getElementById('stu-name').value.trim(),
+          className: document.getElementById('stu-class').value,
+          mode: document.getElementById('stu-mode').value,
+          guardian: document.getElementById('stu-guardian').value.trim(),
+          phone: document.getElementById('stu-phone').value.trim(),
+          village: document.getElementById('stu-village').value.trim(),
+          photoData: tempStuPhoto
+        };
+        if (editId) {
+          const idx = schoolData.students.findIndex(x => x.id === editId);
+          if (idx > -1) schoolData.students[idx] = { ...schoolData.students[idx], ...payload };
+          saveSchool(true);
+          hide('modal-student');
+          renderSchoolAll();
+          toast('Student updated', 'ok');
+        } else {
+          const newId = `STU-${Date.now().toString().slice(-6)}`;
+          schoolData.students.unshift({
+            id: newId,
+            ...payload,
+            docSlots: {},
+            customDocs: [],
+            khata: []
+          });
+          saveSchool(true);
+          hide('modal-student');
+          switchSchoolTab('students');
+          openStudentView(newId, 'details');
+          toast('Student added', 'ok');
+        }
+      });
+
+      document.getElementById('form-doc').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = schoolData.students.find(x => x.id === activeStudentId);
+        const title = document.getElementById('doc-custom-title').value.trim();
+        const file = document.getElementById('doc-custom-file').files[0];
+        if (!s || !title || !file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          s.customDocs = s.customDocs || [];
+          s.customDocs.push({
+            id: `DOC-${Date.now()}`,
+            title,
+            fileName: file.name,
+            type: file.type || 'application/octet-stream',
+            dataUrl: ev.target.result
+          });
+          saveSchool(true);
+          hide('modal-doc');
+          renderStudentProfile(activeStudentId);
+          toast(`${title} uploaded`, 'ok');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('form-s-due').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = schoolData.students.find(x => x.id === activeStudentId);
+        if (!s) return;
+        s.khata = s.khata || [];
+
+        const amount = Math.max(0, Number(document.getElementById('s-due-amt').value || 0));
+        if (amount <= 0) return;
+        const category = document.getElementById('s-due-cat').value.trim();
+        const period = document.getElementById('s-due-period').value.trim();
+        const note = document.getElementById('s-due-note').value.trim();
+        const date = document.getElementById('s-due-date').value || todayIso();
+        const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+        const parts = [];
+        if (category && (!note || !note.toLowerCase().includes(category.toLowerCase()))) parts.push(category);
+        if (period) parts.push(period);
+        if (note) parts.push(note);
+        const verbatim = parts.join(' — ') || 'Fee Due';
+
+        s.khata.push({
+          id: `KH-${Date.now()}`,
+          type: 'due',
+          amount,
+          category,
+          period,
+          note,
+          verbatim,
+          mode: '',
+          date,
+          time
+        });
+        saveSchool(true);
+        hide('modal-s-due');
+        renderSchoolAll();
+        toast('Due saved — Slip ready', 'warn');
+        openReceiptModal(buildSchoolSlip(s, s.khata.length - 1));
+      });
+
+      document.getElementById('form-s-paid').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = schoolData.students.find(x => x.id === activeStudentId);
+        if (!s) return;
+        s.khata = s.khata || [];
+
+        const amount = Math.max(0, Number(document.getElementById('s-paid-amt').value || 0));
+        if (amount <= 0) return;
+        const mode = document.getElementById('s-paid-mode').value;
+        const note = document.getElementById('s-paid-note').value.trim();
+        const date = document.getElementById('s-paid-date').value || todayIso();
+        const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+        const verbatim = note || `Fee Paid (${mode})`;
+
+        s.khata.push({
+          id: `KH-${Date.now()}`,
+          type: 'paid',
+          amount,
+          category: 'Fee Payment',
+          period: '',
+          note,
+          verbatim,
+          mode,
+          date,
+          time
+        });
+        saveSchool(true);
+        hide('modal-s-paid');
+        renderSchoolAll();
+        toast('Jama saved — Slip ready', 'ok');
+        openReceiptModal(buildSchoolSlip(s, s.khata.length - 1));
+      });
+
+      document.getElementById('form-person').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('per-id').value;
+        const payload = {
+          name: document.getElementById('per-name').value.trim(),
+          phone: document.getElementById('per-phone').value.trim(),
+          relation: document.getElementById('per-relation').value.trim()
+        };
+        if (editId) {
+          const idx = personalData.people.findIndex(x => x.id === editId);
+          if (idx > -1) personalData.people[idx] = { ...personalData.people[idx], ...payload };
+          savePersonal(true);
+          hide('modal-person');
+          renderPersonalAll();
+          toast('Person updated', 'ok');
+        } else {
+          const newId = `PER-${Date.now().toString().slice(-6)}`;
+          personalData.people.unshift({
+            id: newId,
+            ...payload,
+            entries: []
+          });
+          savePersonal(true);
+          hide('modal-person');
+          switchPersonalTab('people');
+          openPersonView(newId);
+          toast('Person added', 'ok');
+        }
+      });
+
+      document.getElementById('form-p-entry').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = personalData.people.find(x => x.id === activePersonId);
+        if (!p) return;
+        p.entries = p.entries || [];
+
+        const kind = document.getElementById('pe-kind').value === 'liya' ? 'liya' : 'diya';
+        const amount = Math.max(0, Number(document.getElementById('pe-amt').value || 0));
+        if (amount <= 0) return;
+        const note = document.getElementById('pe-note').value.trim();
+        const date = document.getElementById('pe-date').value || todayIso();
+        const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        const verbatim = note || (kind === 'diya' ? 'Diya' : 'Liya');
+
+        p.entries.push({
+          id: `PE-${Date.now()}`,
+          kind,
+          amount,
+          verbatim,
+          date,
+          time
+        });
+        savePersonal(true);
+        hide('modal-p-entry');
+        renderPersonalAll();
+        toast(kind === 'diya' ? 'Diya saved — Slip ready' : 'Liya saved — Slip ready', kind === 'diya' ? 'warn' : 'ok');
+        openReceiptModal(buildPersonalSlip(p, p.entries.length - 1));
+      });
+
+      // Initial Boot
+      applyLogoEverywhere();
+      const todayFormatted = new Date().toLocaleDateString('en-IN', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+      });
+      document.getElementById('s-today-label').textContent = todayFormatted;
+      document.getElementById('p-today-label').textContent = todayFormatted;
+      document.getElementById('gas-url-input').value = schoolData.gasUrl || '';
+      updateBadges();
+    })();
+  </script>
+</body>
+</html>
